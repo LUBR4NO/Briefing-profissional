@@ -55,6 +55,41 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
+    min-height: 36px;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-back {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text2);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    min-height: 36px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  .btn-back:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .btn-back.hidden {
+    display: none;
   }
 
   .progress-label {
@@ -63,6 +98,10 @@
     color: var(--text2);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .progress-label.hidden {
+    display: none;
   }
 
   .progress-count {
@@ -263,7 +302,46 @@
   .row-label { font-size: 15px; font-weight: 500; flex: 1; }
   .row-sub { font-size: 12px; color: var(--text2); display: block; margin-top: 1px; }
 
-  /* DAYS GRID */
+  /* DAYS PRESETS & GRID */
+  .day-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .day-preset-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 8px;
+    min-height: 46px;
+    color: var(--text2);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .day-preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  .day-preset-btn.selected {
+    border-color: var(--accent);
+    background: rgba(79,124,255,0.14);
+    color: var(--accent);
+  }
+
   .days-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -275,16 +353,21 @@
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 8px;
-    padding: 10px 4px;
+    padding: 12px 4px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     transition: all var(--transition);
     text-align: center;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
   .day-btn:hover { border-color: var(--accent); }
   .day-btn.selected { border-color: var(--accent); background: rgba(79,124,255,0.12); }
-  .day-abbr { font-size: 10px; font-weight: 700; color: var(--text2); display: block; }
+  .day-abbr { font-size: 13px; font-weight: 700; color: var(--text2); display: block; }
   .day-btn.selected .day-abbr { color: var(--accent); }
 
   /* TIME RANGE */
@@ -316,30 +399,6 @@
   .text-input::placeholder { color: var(--text3); }
 
   select.text-input { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239099b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
-
-  /* ADD SERVICE */
-  .add-service-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 4px;
-    margin-bottom: 28px;
-  }
-
-  .add-service-row .text-input { margin-bottom: 0; flex: 1; }
-
-  .add-btn {
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--accent);
-    font-size: 20px;
-    padding: 0 16px;
-    cursor: pointer;
-    transition: all var(--transition);
-    white-space: nowrap;
-    display: flex; align-items: center;
-  }
-  .add-btn:hover { border-color: var(--accent); }
 
   /* COUNTER SELECT */
   .counter-select { margin-bottom: 28px; }
@@ -531,26 +590,29 @@
   .summary-key { color: var(--text2); min-width: 100px; }
   .summary-val { color: var(--text); font-weight: 500; word-break: break-word; }
 
-  /* CONTACT FIELD */
-  .contact-toggle {
+  /* PRIMARY CITY LARGE CARDS */
+  .city-card {
+    min-height: 92px;
+    padding: 20px 14px;
     display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
-  .contact-pill {
-    flex: 1;
-    text-align: center;
-    padding: 9px;
+  .city-card .option-label {
+    font-size: 15px;
+    word-break: break-word;
+  }
+  .empty-notice {
     background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--transition);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
     color: var(--text2);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 28px;
   }
-  .contact-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(79,124,255,0.1); }
 
   /* INFO BOX */
   .info-box {
@@ -597,6 +659,11 @@
   }
   .sel-counter strong { color: var(--accent); }
 
+  button:focus-visible, input:focus-visible, select:focus-visible, .option-card:focus-visible, .option-row:focus-visible, .day-btn:focus-visible, .day-preset-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
@@ -606,8 +673,11 @@
 
 <div class="top-bar">
   <div class="progress-meta">
-    <span class="progress-label">Briefing</span>
-    <span class="progress-count" id="progressCount">0 / 15</span>
+    <div class="top-left">
+      <button type="button" class="btn-back hidden" id="btn-back" onclick="goBack()" aria-label="Voltar para a pergunta anterior">← Voltar</button>
+      <span class="progress-label" id="progressLabel">Briefing</span>
+    </div>
+    <span class="progress-count" id="progressCount">0 / 16</span>
   </div>
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
@@ -620,42 +690,20 @@
   <div class="screen active" id="screen-intro">
     <span class="intro-icon">📋</span>
     <h1 class="intro-title">Vamos conhecer<br>o teu trabalho</h1>
-    <p class="intro-sub">Responde a algumas perguntas rápidas. Vamos usar estas informações para construir o teu website personalizado.</p>
+    <p class="intro-sub">Responde a algumas perguntas rápidas. Vamos usar as informações para tornar o teu website personalizado ou único.</p>
     <div class="intro-pills">
-      <div class="intro-pill">⚡ Rápido &lt; 3 min</div>
+      <div class="intro-pill">⚡ Rápido e Fácil</div>
       <div class="intro-pill">⏭ Podes saltar</div>
-      <div class="intro-pill">🔒 Dados seguros</div>
+      <div class="intro-pill">Menos de 2 min</div>
     </div>
     <button class="btn-primary" onclick="startQuiz()">Começar agora →</button>
   </div>
 
-  <!-- Q1: Área -->
+  <!-- Q1: Nacionalidade -->
   <div class="screen" id="screen-q1">
-    <div class="q-step">Pergunta 1 de 15</div>
-    <h2 class="q-title">Qual é a tua área de atuação?</h2>
-    <p class="q-hint">Escolhe a que melhor te descreve.</p>
-    <div class="options-grid cols-3">
-      <div class="option-card" data-val="Encanação" onclick="selectArea(this)">
-        <span class="option-icon">🔧</span>
-        <div class="option-label">Encanação</div>
-      </div>
-      <div class="option-card" data-val="AVAC/Climatização" onclick="selectArea(this)">
-        <span class="option-icon">❄️</span>
-        <div class="option-label">AVAC / Clima-tização</div>
-      </div>
-      <div class="option-card" data-val="Eletricidade" onclick="selectArea(this)">
-        <span class="option-icon">⚡</span>
-        <div class="option-label">Eletricidade</div>
-      </div>
-    </div>
-    <button class="btn-skip" onclick="skip(1)">Saltar esta pergunta ↓</button>
-  </div>
-
-  <!-- Q2: Nacionalidade -->
-  <div class="screen" id="screen-q2">
-    <div class="q-step">Pergunta 2 de 15</div>
+    <div class="q-step">Pergunta 1 de 16</div>
     <h2 class="q-title">Qual é a tua nacionalidade?</h2>
-    <p class="q-hint">Isso vai definir as regiões disponíveis.</p>
+    <p class="q-hint">Isso vai adaptar o idioma e as regiões disponíveis.</p>
     <div class="options-grid cols-2">
       <div class="option-card" data-val="PT" onclick="selectNationality(this)">
         <span class="option-icon">🇵🇹</span>
@@ -666,81 +714,94 @@
         <div class="option-label">Brasileira</div>
       </div>
     </div>
+    <button class="btn-skip" onclick="skip(1)">Saltar esta pergunta ↓</button>
+  </div>
+
+  <!-- Q2: Área -->
+  <div class="screen" id="screen-q2">
+    <div class="q-step">Pergunta 2 de 16</div>
+    <h2 class="q-title" id="q2-title">Qual é a tua área de atuação?</h2>
+    <p class="q-hint" id="q2-hint">Escolhe a que melhor te descreve.</p>
+    <div class="options-grid cols-3">
+      <div class="option-card" data-area="plumbing" onclick="selectArea(this)">
+        <span class="option-icon">🔧</span>
+        <div class="option-label" id="area-label-plumbing">Canalização</div>
+      </div>
+      <div class="option-card" data-area="hvac" onclick="selectArea(this)">
+        <span class="option-icon">❄️</span>
+        <div class="option-label" id="area-label-hvac">AVAC / Clima-tização</div>
+      </div>
+      <div class="option-card" data-area="electrical" onclick="selectArea(this)">
+        <span class="option-icon">⚡</span>
+        <div class="option-label" id="area-label-electrical">Eletricidade</div>
+      </div>
+    </div>
     <button class="btn-skip" onclick="skip(2)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q3: Email -->
+  <!-- Q3: Regiões -->
   <div class="screen" id="screen-q3">
-    <div class="q-step">Pergunta 3 de 15</div>
-    <h2 class="q-title">📧 Email de atendimento</h2>
-    <p class="q-hint">Este email aparecerá no teu website para contacto de clientes.</p>
-    <input type="email" class="text-input" id="input-email" placeholder="ex: joao@empresa.pt" oninput="updateNext()" />
-    <button class="btn-primary" id="btn-q3" onclick="next(3)" disabled>Continuar →</button>
+    <div class="q-step">Pergunta 3 de 16</div>
+    <h2 class="q-title" id="q3-title">📍 Onde prestas serviço?</h2>
+    <p class="q-hint" id="q3-hint">Pesquisa e seleciona os distritos / concelhos onde atendes.</p>
+    <div class="region-wrap">
+      <div class="region-tags" id="region-tags"></div>
+      <input class="region-search" id="region-search" type="text" placeholder="Pesquisar distrito / concelho..." oninput="filterRegions()" />
+      <div class="region-dropdown" id="region-dropdown"></div>
+    </div>
+    <button class="btn-primary" onclick="next(3)">Continuar →</button>
     <button class="btn-skip" onclick="skip(3)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q4: Contacto principal -->
+  <!-- Q4: Cidade / Distrito principal -->
   <div class="screen" id="screen-q4">
-    <div class="q-step">Pergunta 4 de 15</div>
-    <h2 class="q-title">📱 Contacto para clientes</h2>
-    <p class="q-hint">Qual o contacto principal que queres mostrar?</p>
-    <div class="contact-toggle">
-      <div class="contact-pill active" onclick="switchContact('whatsapp', this)">💬 WhatsApp</div>
-      <div class="contact-pill" onclick="switchContact('phone', this)">📞 Telefone</div>
-      <div class="contact-pill" onclick="switchContact('both', this)">Ambos</div>
-    </div>
-    <input type="tel" class="text-input" id="input-phone" placeholder="+351 912 345 678" oninput="updateNext4()" />
-    <button class="btn-primary" id="btn-q4" onclick="next(4)" disabled>Continuar →</button>
+    <div class="q-step">Pergunta 4 de 16</div>
+    <h2 class="q-title" id="q4-title">🏙️ Onde trabalhas mais frequentemente?</h2>
+    <p class="q-hint" id="primary-city-hint">Dos distritos / concelhos selecionados, escolhe o principal.</p>
+    <div id="primary-city-list"></div>
+    <button class="btn-primary" id="btn-q4" onclick="next(4)">Continuar →</button>
     <button class="btn-skip" onclick="skip(4)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q5: Regiões -->
+  <!-- Q5: Serviços -->
   <div class="screen" id="screen-q5">
-    <div class="q-step">Pergunta 5 de 15</div>
-    <h2 class="q-title">📍 Onde atendes?</h2>
-    <p class="q-hint">Pesquisa e seleciona as regiões onde prestam serviço.</p>
-    <div class="region-wrap">
-      <div class="region-tags" id="region-tags"></div>
-      <input class="region-search" id="region-search" type="text" placeholder="Pesquisar região..." oninput="filterRegions()" />
-      <div class="region-dropdown" id="region-dropdown"></div>
-    </div>
+    <div class="q-step">Pergunta 5 de 16</div>
+    <h2 class="q-title" id="q5-title">🛠️ Os teus 4 serviços principais <span class="badge-max">máx. 4</span></h2>
+    <p class="q-hint" id="q5-hint">Seleciona até 4 serviços que mais realizas.</p>
+    <div class="sel-counter" id="sel-counter">Selecionados: <strong>0</strong> / 4</div>
+    <div class="options-list" id="services-list"></div>
     <button class="btn-primary" onclick="next(5)">Continuar →</button>
     <button class="btn-skip" onclick="skip(5)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q6: Cidade principal -->
+  <!-- Q6: Dias -->
   <div class="screen" id="screen-q6">
-    <div class="q-step">Pergunta 6 de 15</div>
-    <h2 class="q-title">🏙️ Onde trabalhas mais frequentemente?</h2>
-    <p class="q-hint">Das regiões selecionadas, qual é a principal?</p>
-    <div class="options-list" id="primary-city-list"></div>
+    <div class="q-step">Pergunta 6 de 16</div>
+    <h2 class="q-title" id="q6-title">📅 Que dias trabalhas?</h2>
+    <p class="q-hint" id="q6-hint">Escolhe uma opção rápida ou ajusta os dias abaixo.</p>
+    <div class="day-presets">
+      <button type="button" class="day-preset-btn selected" data-preset="weekdays" onclick="applyDayPreset('weekdays')">Segunda a Sexta</button>
+      <button type="button" class="day-preset-btn" data-preset="mon_sat" onclick="applyDayPreset('mon_sat')">Segunda a Sábado</button>
+      <button type="button" class="day-preset-btn" data-preset="all" onclick="applyDayPreset('all')">Todos os dias</button>
+    </div>
+    <div class="days-grid" id="days-grid">
+      <div class="day-btn selected" data-day="Seg" role="button" tabindex="0" aria-label="Segunda-feira" title="Segunda-feira" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn selected" data-day="Ter" role="button" tabindex="0" aria-label="Terça-feira" title="Terça-feira" onclick="toggleDay(this)"><span class="day-abbr">T</span></div>
+      <div class="day-btn selected" data-day="Qua" role="button" tabindex="0" aria-label="Quarta-feira" title="Quarta-feira" onclick="toggleDay(this)"><span class="day-abbr">Q</span></div>
+      <div class="day-btn selected" data-day="Qui" role="button" tabindex="0" aria-label="Quinta-feira" title="Quinta-feira" onclick="toggleDay(this)"><span class="day-abbr">Q</span></div>
+      <div class="day-btn selected" data-day="Sex" role="button" tabindex="0" aria-label="Sexta-feira" title="Sexta-feira" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn" data-day="Sáb" role="button" tabindex="0" aria-label="Sábado" title="Sábado" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn" data-day="Dom" role="button" tabindex="0" aria-label="Domingo" title="Domingo" onclick="toggleDay(this)"><span class="day-abbr">D</span></div>
+    </div>
     <button class="btn-primary" onclick="next(6)">Continuar →</button>
     <button class="btn-skip" onclick="skip(6)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q7: Dias -->
+  <!-- Q7: Horário -->
   <div class="screen" id="screen-q7">
-    <div class="q-step">Pergunta 7 de 15</div>
-    <h2 class="q-title">📅 Que dias trabalhas?</h2>
-    <p class="q-hint">Seleciona todos os dias de atendimento.</p>
-    <div class="days-grid" id="days-grid">
-      <div class="day-btn" data-day="Dom" onclick="toggleDay(this)"><span class="day-abbr">Dom</span></div>
-      <div class="day-btn" data-day="Seg" onclick="toggleDay(this)"><span class="day-abbr">Seg</span></div>
-      <div class="day-btn" data-day="Ter" onclick="toggleDay(this)"><span class="day-abbr">Ter</span></div>
-      <div class="day-btn" data-day="Qua" onclick="toggleDay(this)"><span class="day-abbr">Qua</span></div>
-      <div class="day-btn" data-day="Qui" onclick="toggleDay(this)"><span class="day-abbr">Qui</span></div>
-      <div class="day-btn" data-day="Sex" onclick="toggleDay(this)"><span class="day-abbr">Sex</span></div>
-      <div class="day-btn" data-day="Sáb" onclick="toggleDay(this)"><span class="day-abbr">Sáb</span></div>
-    </div>
-    <button class="btn-primary" onclick="next(7)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(7)">Saltar esta pergunta ↓</button>
-  </div>
-
-  <!-- Q8: Horário -->
-  <div class="screen" id="screen-q8">
-    <div class="q-step">Pergunta 8 de 15</div>
-    <h2 class="q-title">🕐 Horário de atendimento</h2>
-    <p class="q-hint">Qual o teu horário normal de trabalho?</p>
+    <div class="q-step">Pergunta 7 de 16</div>
+    <h2 class="q-title" id="q7-title">🕐 Horário de atendimento</h2>
+    <p class="q-hint" id="q7-hint">Qual é o teu horário normal de trabalho?</p>
     <div class="hour-grid">
       <div>
         <div class="hour-label">Início</div>
@@ -762,82 +823,67 @@
         </select>
       </div>
     </div>
-    <button class="btn-primary" onclick="next(8)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(8)">Saltar esta pergunta ↓</button>
+    <button class="btn-primary" onclick="next(7)">Continuar →</button>
+    <button class="btn-skip" onclick="skip(7)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q9: Emergências -->
-  <div class="screen" id="screen-q9">
-    <div class="q-step">Pergunta 9 de 15</div>
-    <h2 class="q-title">🚨 Atende emergências?</h2>
-    <p class="q-hint">Fora do horário normal ou 24 horas.</p>
+  <!-- Q8: Emergências -->
+  <div class="screen" id="screen-q8">
+    <div class="q-step">Pergunta 8 de 16</div>
+    <h2 class="q-title" id="q8-title">🚨 Atendes emergências?</h2>
+    <p class="q-hint" id="q8-hint">Fora do horário normal ou 24 horas.</p>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 9, 'Sim, 24h/7 dias')">
+      <div class="option-row" onclick="selectRadio(this, 8, 'Sim, 24h/7 dias')">
         <div class="radio-dot"></div>
         <span class="row-icon">🔴</span>
         <div><span class="row-label">Sim, 24h / 7 dias</span><span class="row-sub">Sempre disponível</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 9, 'Sim, Seg–Sex')">
+      <div class="option-row" onclick="selectRadio(this, 8, 'Sim, Seg–Sex')">
         <div class="radio-dot"></div>
         <span class="row-icon">🟡</span>
         <div><span class="row-label">Sim, Segunda–Sexta</span><span class="row-sub">Dias úteis fora do horário</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 9, 'Não')">
+      <div class="option-row" onclick="selectRadio(this, 8, 'Não')">
         <div class="radio-dot"></div>
         <span class="row-icon">⚫</span>
         <div><span class="row-label">Não</span><span class="row-sub">Apenas no horário normal</span></div>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-q8" onclick="next(8)" disabled>Continuar →</button>
+    <button class="btn-skip" onclick="skip(8)">Saltar esta pergunta ↓</button>
+  </div>
+
+  <!-- Q9: Orçamento gratuito -->
+  <div class="screen" id="screen-q9">
+    <div class="q-step">Pergunta 9 de 16</div>
+    <h2 class="q-title" id="q9-title">💶 O orçamento inicial é gratuito?</h2>
+    <p class="q-hint" id="q9-hint">Cobras pela primeira avaliação feita por chamada?</p>
+    <div class="options-list">
+      <div class="option-row" data-radio-key="free" onclick="selectRadio(this, 9, this.querySelector('.row-label').textContent)">
+        <div class="radio-dot"></div>
+        <span class="row-icon">✅</span>
+        <div><span class="row-label" id="q9-opt1-label">Sim, orçamento gratuito</span><span class="row-sub" id="q9-opt1-sub">Sem custo inicial para o cliente</span></div>
+      </div>
+      <div class="option-row" onclick="selectRadio(this, 9, 'Não, tem custo')">
+        <div class="radio-dot"></div>
+        <span class="row-icon">💰</span>
+        <div><span class="row-label">Não, tem custo</span><span class="row-sub" id="q9-opt2-sub">A avaliação é cobrada</span></div>
+      </div>
+      <div class="option-row" onclick="selectRadio(this, 9, 'Depende do caso')">
+        <div class="radio-dot"></div>
+        <span class="row-icon">🤔</span>
+        <div><span class="row-label">Depende do caso</span><span class="row-sub">Avaliado individualmente</span></div>
       </div>
     </div>
     <button class="btn-primary" id="btn-q9" onclick="next(9)" disabled>Continuar →</button>
     <button class="btn-skip" onclick="skip(9)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q10: Serviços -->
+  <!-- Q10: Anos experiência -->
   <div class="screen" id="screen-q10">
-    <div class="q-step">Pergunta 10 de 15</div>
-    <h2 class="q-title">🛠️ Os teus 4 serviços principais <span class="badge-max">máx. 4</span></h2>
-    <p class="q-hint">Seleciona até 4 serviços que mais atendes.</p>
-    <div class="sel-counter" id="sel-counter">Selecionados: <strong>0</strong> / 4</div>
-    <div class="options-list" id="services-list"></div>
-    <div class="add-service-row">
-      <input type="text" class="text-input" id="custom-service" placeholder="+ Adicionar outro serviço..." />
-      <button class="add-btn" onclick="addCustomService()">+</button>
-    </div>
-    <button class="btn-primary" onclick="next(10)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(10)">Saltar esta pergunta ↓</button>
-  </div>
-
-  <!-- Q11: Orçamento gratuito -->
-  <div class="screen" id="screen-q11">
-    <div class="q-step">Pergunta 11 de 15</div>
-    <h2 class="q-title">💶 O orçamento inicial é gratuito?</h2>
-    <p class="q-hint">O cliente paga pela primeira avaliação?</p>
-    <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 11, 'Sim, gratuito')">
-        <div class="radio-dot"></div>
-        <span class="row-icon">✅</span>
-        <div><span class="row-label">Sim, gratuito</span><span class="row-sub">Sem custo inicial para o cliente</span></div>
-      </div>
-      <div class="option-row" onclick="selectRadio(this, 11, 'Não, tem custo')">
-        <div class="radio-dot"></div>
-        <span class="row-icon">💰</span>
-        <div><span class="row-label">Não, tem custo</span><span class="row-sub">A avaliação é cobrada</span></div>
-      </div>
-      <div class="option-row" onclick="selectRadio(this, 11, 'Depende do caso')">
-        <div class="radio-dot"></div>
-        <span class="row-icon">🤔</span>
-        <div><span class="row-label">Depende do caso</span><span class="row-sub">Avaliado individualmente</span></div>
-      </div>
-    </div>
-    <button class="btn-primary" id="btn-q11" onclick="next(11)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(11)">Saltar esta pergunta ↓</button>
-  </div>
-
-  <!-- Q12: Anos experiência -->
-  <div class="screen" id="screen-q12">
-    <div class="q-step">Pergunta 12 de 15</div>
-    <h2 class="q-title">📆 Há quanto tempo trabalhas nesta área?</h2>
-    <p class="q-hint">Anos de experiência profissional.</p>
+    <div class="q-step">Pergunta 10 de 16</div>
+    <h2 class="q-title" id="q10-title">📆 Há quanto tempo trabalhas nesta área?</h2>
+    <p class="q-hint" id="q10-hint">Anos de experiência profissional.</p>
     <div class="counter-select">
       <div class="counter-display" id="exp-display">5<span>anos de experiência</span></div>
       <div class="counter-btns">
@@ -845,106 +891,136 @@
         <button class="counter-btn" onclick="changeCounter('exp', +1)">+</button>
       </div>
     </div>
-    <button class="btn-primary" onclick="next(12)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(12)">Saltar esta pergunta ↓</button>
+    <button class="btn-primary" onclick="next(10)">Continuar →</button>
+    <button class="btn-skip" onclick="skip(10)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q13: Total trabalhos -->
-  <div class="screen" id="screen-q13">
-    <div class="q-step">Pergunta 13 de 15</div>
-    <h2 class="q-title">🏆 Total de trabalhos concluídos</h2>
-    <p class="q-hint">Aproximadamente quantos trabalhos já realizaste?</p>
+  <!-- Q11: Total trabalhos -->
+  <div class="screen" id="screen-q11">
+    <div class="q-step">Pergunta 11 de 16</div>
+    <h2 class="q-title" id="q11-title">🏆 Total de trabalhos concluídos</h2>
+    <p class="q-hint" id="q11-hint">Aproximadamente quantos trabalhos já realizaste?</p>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 13, 'Menos de 50')">
+      <div class="option-row" onclick="selectRadio(this, 11, 'Menos de 50')">
         <div class="radio-dot"></div>
         <span class="row-icon">🌱</span>
         <span class="row-label">Menos de 50</span>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 13, '50 – 100')">
+      <div class="option-row" onclick="selectRadio(this, 11, '50 – 100')">
         <div class="radio-dot"></div>
         <span class="row-icon">📈</span>
         <span class="row-label">50 – 100</span>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 13, '100 – 500')">
+      <div class="option-row" onclick="selectRadio(this, 11, '100 – 500')">
         <div class="radio-dot"></div>
         <span class="row-icon">💪</span>
         <span class="row-label">100 – 500</span>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 13, '500 – 1.000')">
+      <div class="option-row" onclick="selectRadio(this, 11, '500 – 1.000')">
         <div class="radio-dot"></div>
         <span class="row-icon">🔥</span>
         <span class="row-label">500 – 1.000</span>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 13, 'Mais de 1.000')">
+      <div class="option-row" onclick="selectRadio(this, 11, 'Mais de 1.000')">
         <div class="radio-dot"></div>
         <span class="row-icon">🏅</span>
         <span class="row-label">Mais de 1.000</span>
       </div>
     </div>
+    <button class="btn-primary" id="btn-q11" onclick="next(11)" disabled>Continuar →</button>
+    <button class="btn-skip" onclick="skip(11)">Saltar esta pergunta ↓</button>
+  </div>
+
+  <!-- Q12: Nome da empresa ou profissional -->
+  <div class="screen" id="screen-q12">
+    <div class="q-step">Pergunta 12 de 16</div>
+    <h2 class="q-title" id="q12-title">🏢 Nome da empresa ou profissional</h2>
+    <p class="q-hint" id="q12-hint">Como queres que o teu negócio apareça no website?</p>
+    <input type="text" class="text-input" id="input-name" placeholder="ex: Silva Canalizações ou João Silva" oninput="updateNameBtn()" onkeydown="handleEnterNext(event, 12, 'btn-q12')" />
+    <button class="btn-primary" id="btn-q12" onclick="next(12)" disabled>Continuar →</button>
+    <button class="btn-skip" onclick="skip(12)">Saltar esta pergunta ↓</button>
+  </div>
+
+  <!-- Q13: Número de telefone / telemóvel -->
+  <div class="screen" id="screen-q13">
+    <div class="q-step">Pergunta 13 de 16</div>
+    <h2 class="q-title" id="q13-title">📱 Número de telemóvel</h2>
+    <p class="q-hint" id="q13-hint">Número de telemóvel ou WhatsApp para pedidos de orçamento.</p>
+    <input type="tel" class="text-input" id="input-phone" placeholder="+351 912 345 678" oninput="updatePhoneBtn()" onkeydown="handleEnterNext(event, 13, 'btn-q13')" />
     <button class="btn-primary" id="btn-q13" onclick="next(13)" disabled>Continuar →</button>
     <button class="btn-skip" onclick="skip(13)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q14: Trabalhos por mês -->
+  <!-- Q14: Email de atendimento -->
   <div class="screen" id="screen-q14">
-    <div class="q-step">Pergunta 14 de 15</div>
-    <h2 class="q-title">📊 Quantos trabalhos por mês?</h2>
-    <p class="q-hint">Volume médio mensal de serviços prestados.</p>
+    <div class="q-step">Pergunta 14 de 16</div>
+    <h2 class="q-title" id="q14-title">📧 Email de atendimento</h2>
+    <p class="q-hint" id="q14-hint">Este email aparecerá no teu website para contacto de clientes.</p>
+    <input type="email" class="text-input" id="input-email" placeholder="ex: joao@empresa.pt" oninput="updateEmailBtn()" onkeydown="handleEnterNext(event, 14, 'btn-q14')" />
+    <button class="btn-primary" id="btn-q14" onclick="next(14)" disabled>Continuar →</button>
+    <button class="btn-skip" onclick="skip(14)">Saltar esta pergunta ↓</button>
+  </div>
+
+  <!-- Q15: Trabalhos por mês -->
+  <div class="screen" id="screen-q15">
+    <div class="q-step">Pergunta 15 de 16</div>
+    <h2 class="q-title" id="q15-title">📊 Quantos trabalhos por mês?</h2>
+    <p class="q-hint" id="q15-hint">Volume médio mensal de serviços prestados.</p>
     <div class="options-grid cols-2">
-      <div class="option-card" onclick="selectCard(this, 14, '5 – 15')">
+      <div class="option-card" onclick="selectCard(this, 15, '5 – 15')">
         <span class="option-icon">🐢</span>
         <div class="option-label">5 – 15</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 14, '20 – 30')">
+      <div class="option-card" onclick="selectCard(this, 15, '20 – 30')">
         <span class="option-icon">🚀</span>
         <div class="option-label">20 – 30</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 14, '40 – 50')">
+      <div class="option-card" onclick="selectCard(this, 15, '40 – 50')">
         <span class="option-icon">⚡</span>
         <div class="option-label">40 – 50</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 14, 'Mais de 50')">
+      <div class="option-card" onclick="selectCard(this, 15, 'Mais de 50')">
         <span class="option-icon">🏭</span>
         <div class="option-label">+ 50</div>
         <div class="option-sub">por mês</div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q14" onclick="next(14)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(14)">Saltar esta pergunta ↓</button>
+    <button class="btn-primary" id="btn-q15" onclick="next(15)" disabled>Continuar →</button>
+    <button class="btn-skip" onclick="skip(15)">Saltar esta pergunta ↓</button>
   </div>
 
-  <!-- Q15: Avaliações -->
-  <div class="screen" id="screen-q15">
-    <div class="q-step">Pergunta 15 de 15</div>
-    <h2 class="q-title">⭐ Tens avaliações de clientes?</h2>
-    <p class="q-hint">Avaliações aumentam muito a confiança no teu website.</p>
-    <div class="info-box">💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.</div>
+  <!-- Q16: Avaliações -->
+  <div class="screen" id="screen-q16">
+    <div class="q-step">Pergunta 16 de 16</div>
+    <h2 class="q-title" id="q16-title">⭐ Tens avaliações de clientes?</h2>
+    <p class="q-hint" id="q16-hint">Avaliações aumentam muito a confiança no teu website.</p>
+    <div class="info-box" id="q16-tip">💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.</div>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 15, 'Sim, no Google')">
+      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, no Google')">
         <div class="radio-dot"></div>
         <span class="row-icon">🔵</span>
         <div><span class="row-label">Sim, no Google</span><span class="row-sub">Google Maps / My Business</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 15, 'Sim, nas redes sociais')">
+      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, nas redes sociais')">
         <div class="radio-dot"></div>
         <span class="row-icon">📱</span>
         <div><span class="row-label">Sim, nas redes sociais</span><span class="row-sub">Instagram, Facebook, etc.</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 15, 'Sim, nos dois')">
+      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, nos dois')">
         <div class="radio-dot"></div>
         <span class="row-icon">✨</span>
         <div><span class="row-label">Sim, nos dois</span><span class="row-sub">Google e redes sociais</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 15, 'Não ainda')">
+      <div class="option-row" onclick="selectRadio(this, 16, 'Não ainda')">
         <div class="radio-dot"></div>
         <span class="row-icon">⬜</span>
         <div><span class="row-label">Não ainda</span><span class="row-sub">Vamos começar do zero</span></div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q15" onclick="finishQuiz()" disabled>Ver resumo →</button>
+    <button class="btn-primary" id="btn-q16" onclick="finishQuiz()" disabled>Ver resumo →</button>
     <button class="btn-skip" onclick="finishQuiz()">Saltar esta pergunta ↓</button>
   </div>
 
@@ -953,9 +1029,9 @@
     <div class="finish-wrap">
       <span class="finish-icon">🎉</span>
       <h2 class="finish-title">Briefing concluído!</h2>
-      <p class="finish-sub">Excelente — temos tudo o que precisamos para construir o teu website. Aqui está um resumo das tuas respostas:</p>
+      <p class="finish-sub" id="finish-sub">Excelente — temos tudo o que precisamos para construir o teu website. Aqui está um resumo das tuas respostas:</p>
       <div class="finish-summary" id="finish-summary"></div>
-      <button class="btn-primary" onclick="sendData()">📤 Enviar informações</button>
+      <button class="btn-primary" id="btn-send" onclick="sendData()">📤 Enviar informações</button>
       <button class="btn-secondary" style="margin-top:10px" onclick="restartQuiz()">↩ Recomeçar</button>
     </div>
   </div>
@@ -963,7 +1039,7 @@
 </div>
 
 <script>
-const TOTAL = 15;
+const TOTAL = 16;
 let current = 0;
 let data = {};
 
@@ -981,40 +1057,225 @@ const REGIONS_BR = [
   'Roraima','Santa Catarina','São Paulo','Sergipe','Tocantins'
 ];
 
-const SERVICES = {
-  'Encanação': [
-    {icon:'🚿', label:'Desentupimento de Esgotos e Ralos'},
-    {icon:'🔩', label:'Reparo e Substituição do Esgoto'},
-    {icon:'🌡️', label:'Reparo e Substituição de Aquecedores de Água'},
-    {icon:'🚽', label:'Instalação de vasos sanitários, torneiras e acessórios'},
-    {icon:'🏗️', label:'Instalação de sistemas de água, esgoto e drenagem'}
-  ],
-  'Eletricidade': [
-    {icon:'🔌', label:'Instalação de tomadas, interruptores e luminárias'},
-    {icon:'⚡', label:'Substituição e manutenção de disjuntores'},
-    {icon:'🔋', label:'Passagem de fiação elétrica'},
-    {icon:'🗜️', label:'Montagem e manutenção de quadros de energia'},
-    {icon:'🔁', label:'Reforma de fiação elétrica'}
-  ],
-  'AVAC/Climatização': [
-    {icon:'❄️', label:'Instalação de ar-condicionado'},
-    {icon:'🛠️', label:'Manutenção preventiva'},
-    {icon:'♻️', label:'Reparação e substituição de ar-condicionado'},
-    {icon:'🔥', label:'Instalação de aquecedores'},
-    {icon:'🔧', label:'Reparação e substituição de aquecedores'}
-  ]
+const AREA_LABELS = {
+  PT: {
+    plumbing: 'Canalização',
+    hvac: 'AVAC / Climatização',
+    electrical: 'Eletricidade'
+  },
+  BR: {
+    plumbing: 'Encanação / Hidráulica',
+    hvac: 'AVAC / Climatização',
+    electrical: 'Eletricidade'
+  }
 };
 
+const SERVICES_BY_LOCALE = {
+  PT: {
+    plumbing: [
+      {icon:'🚿', label:'Desentupimento de Esgotos e Ralos'},
+      {icon:'🔩', label:'Reparação e Substituição de Esgotos'},
+      {icon:'🌡️', label:'Reparação e Substituição de Esquentadores / Termoacumuladores'},
+      {icon:'🚽', label:'Instalação de sanitas, torneiras e acessórios'},
+      {icon:'🏗️', label:'Instalação de redes de água, esgotos e drenagem'}
+    ],
+    electrical: [
+      {icon:'🔌', label:'Instalação de tomadas, interruptores e luminárias'},
+      {icon:'⚡', label:'Substituição e manutenção de disjuntores'},
+      {icon:'🔋', label:'Passagem de cablagem elétrica'},
+      {icon:'🗜️', label:'Montagem e manutenção de quadros elétricos'},
+      {icon:'🔁', label:'Renovação de instalação elétrica'}
+    ],
+    hvac: [
+      {icon:'❄️', label:'Instalação de ar condicionado'},
+      {icon:'🛠️', label:'Manutenção preventiva'},
+      {icon:'♻️', label:'Reparação e substituição de ar condicionado'},
+      {icon:'🔥', label:'Instalação de esquentadores e aquecimento'},
+      {icon:'🔧', label:'Reparação e substituição de esquentadores e aquecimento'}
+    ]
+  },
+  BR: {
+    plumbing: [
+      {icon:'🚿', label:'Desentupimento de Esgotos e Ralos'},
+      {icon:'🔩', label:'Reparo e Substituição de Esgoto'},
+      {icon:'🌡️', label:'Reparo e Substituição de Aquecedores de Água'},
+      {icon:'🚽', label:'Instalação de vasos sanitários, torneiras e acessórios'},
+      {icon:'🏗️', label:'Instalação de sistemas de água, esgoto e drenagem'}
+    ],
+    electrical: [
+      {icon:'🔌', label:'Instalação de tomadas, interruptores e luminárias'},
+      {icon:'⚡', label:'Substituição e manutenção de disjuntores'},
+      {icon:'🔋', label:'Passagem de fiação elétrica'},
+      {icon:'🗜️', label:'Montagem e manutenção de quadros de energia'},
+      {icon:'🔁', label:'Reforma de fiação elétrica'}
+    ],
+    hvac: [
+      {icon:'❄️', label:'Instalação de ar-condicionado'},
+      {icon:'🛠️', label:'Manutenção preventiva'},
+      {icon:'♻️', label:'Reparo e substituição de ar-condicionado'},
+      {icon:'🔥', label:'Instalação de aquecedores de água'},
+      {icon:'🔧', label:'Reparo e substituição de aquecedores de água'}
+    ]
+  }
+};
+
+const LOCALE_COPY = {
+  PT: {
+    q2Title: 'Qual é a tua área de atuação?',
+    q2Hint: 'Escolhe a que melhor te descreve.',
+    q3Title: '📍 Onde prestas serviço?',
+    q3Hint: 'Pesquisa e seleciona os distritos / concelhos onde atendes.',
+    regionSearchPlaceholder: 'Pesquisar distrito / concelho...',
+    q4Title: '🏙️ Onde trabalhas mais frequentemente?',
+    q4Hint: 'Dos distritos / concelhos selecionados, escolhe o principal.',
+    q4EmptyHint: 'Não escolheste nenhum distrito / concelho no passo anterior.',
+    q4EmptyNotice: 'Nenhum distrito / concelho selecionado na pergunta anterior. Podes continuar ou saltar esta etapa.',
+    q5Title: '🛠️ Os teus 4 serviços principais <span class="badge-max">máx. 4</span>',
+    q5Hint: 'Seleciona até 4 serviços que mais realizas.',
+    q6Title: '📅 Que dias trabalhas?',
+    q6Hint: 'Escolhe uma opção rápida ou ajusta os dias abaixo.',
+    q7Title: '🕐 Horário de atendimento',
+    q7Hint: 'Qual é o teu horário normal de trabalho?',
+    q8Title: '🚨 Atendes emergências?',
+    q8Hint: 'Fora do horário normal ou 24 horas.',
+    q9Title: '💶 O orçamento inicial é gratuito?',
+    q9Hint: 'Cobras pela primeira avaliação feita por chamada?',
+    q9Opt1Label: 'Sim, orçamento gratuito',
+    q9Opt1Sub: 'Sem custo inicial para o cliente',
+    q9Opt2Sub: 'A avaliação é cobrada',
+    q10Title: '📆 Há quanto tempo trabalhas nesta área?',
+    q10Hint: 'Anos de experiência profissional.',
+    q11Title: '🏆 Total de trabalhos concluídos',
+    q11Hint: 'Aproximadamente quantos trabalhos já realizaste?',
+    q12Title: '🏢 Nome da empresa ou profissional',
+    q12Hint: 'Como queres que o teu negócio apareça no website?',
+    namePlaceholder: 'ex: Silva Canalizações ou João Silva',
+    q13Title: '📱 Número de telemóvel',
+    q13Hint: 'Número de telemóvel ou WhatsApp para pedidos de orçamento.',
+    phonePlaceholder: '+351 912 345 678',
+    q14Title: '📧 Email de atendimento',
+    q14Hint: 'Este email aparecerá no teu website para contacto de clientes.',
+    emailPlaceholder: 'ex: joao@empresa.pt',
+    q15Title: '📊 Quantos trabalhos por mês?',
+    q15Hint: 'Volume médio mensal de serviços prestados.',
+    q16Title: '⭐ Tens avaliações de clientes?',
+    q16Hint: 'Avaliações aumentam muito a confiança no teu website.',
+    q16Tip: '💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.',
+    finishSub: 'Excelente — temos tudo o que precisamos para construir o teu website. Aqui está um resumo das tuas respostas:',
+    skipLabel: 'Saltar esta pergunta ↓',
+    summaryLabels: {
+      nome: '🏢 Nome / Empresa',
+      nacionalidade: '🌍 Nacionalidade',
+      area: '🔧 Área',
+      regioes: '📍 Distritos / Concelhos',
+      cidadePrincipal: '🏙️ Distrito / Concelho principal',
+      servicos: '🛠️ Serviços',
+      dias: '📅 Dias',
+      horario: '🕐 Horário',
+      emergencias: '🚨 Emergências',
+      orcamento: '💶 Orçamento',
+      experiencia: '📆 Experiência',
+      totalTrabalhos: '🏆 Total trabalhos',
+      contacto: '📱 Telemóvel',
+      email: '📧 Email',
+      trabalhosMes: '📊 Por mês',
+      avaliacoes: '⭐ Avaliações'
+    }
+  },
+  BR: {
+    q2Title: 'Qual é a sua área de atuação?',
+    q2Hint: 'Escolha a que melhor descreve o seu trabalho.',
+    q3Title: '📍 Onde você atende?',
+    q3Hint: 'Pesquise e selecione os estados onde você presta serviço.',
+    regionSearchPlaceholder: 'Pesquisar estado...',
+    q4Title: '🏙️ Onde você trabalha mais frequentemente?',
+    q4Hint: 'Dos estados selecionados, escolha o principal.',
+    q4EmptyHint: 'Você não escolheu nenhum estado no passo anterior.',
+    q4EmptyNotice: 'Nenhum estado selecionado na pergunta anterior. Você pode continuar ou pular esta etapa.',
+    q5Title: '🛠️ Seus 4 serviços principais <span class="badge-max">máx. 4</span>',
+    q5Hint: 'Selecione até 4 serviços que você mais realiza.',
+    q6Title: '📅 Que dias você trabalha?',
+    q6Hint: 'Escolha uma opção rápida ou ajuste os dias abaixo.',
+    q7Title: '🕐 Horário de atendimento',
+    q7Hint: 'Qual é o seu horário normal de trabalho?',
+    q8Title: '🚨 Atende emergências?',
+    q8Hint: 'Fora do horário normal ou 24 horas.',
+    q9Title: '💰 O orçamento inicial é gratuito?',
+    q9Hint: 'Você cobra pela primeira avaliação feita por ligação?',
+    q9Opt1Label: 'Sim, gratuito',
+    q9Opt1Sub: 'Sem custo inicial para o cliente',
+    q9Opt2Sub: 'A avaliação é cobrada',
+    q10Title: '📆 Há quanto tempo você trabalha nesta área?',
+    q10Hint: 'Anos de experiência profissional.',
+    q11Title: '🏆 Total de trabalhos concluídos',
+    q11Hint: 'Aproximadamente quantos trabalhos você já realizou?',
+    q12Title: '🏢 Nome da empresa ou profissional',
+    q12Hint: 'Como você quer que o seu negócio apareça no site?',
+    namePlaceholder: 'ex: Silva Hidráulica ou João Silva',
+    q13Title: '📱 Celular / WhatsApp',
+    q13Hint: 'Número de celular ou WhatsApp para pedidos de orçamento.',
+    phonePlaceholder: '+55 (11) 99999-9999',
+    q14Title: '📧 E-mail de atendimento',
+    q14Hint: 'Este e-mail aparecerá no seu site para contato de clientes.',
+    emailPlaceholder: 'ex: joao@empresa.com.br',
+    q15Title: '📊 Quantos trabalhos por mês?',
+    q15Hint: 'Volume médio mensal de serviços prestados.',
+    q16Title: '⭐ Você tem avaliações de clientes?',
+    q16Hint: 'Avaliações aumentam muito a confiança no seu site.',
+    q16Tip: '💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais convertem visitantes em clientes.',
+    finishSub: 'Excelente — temos tudo o que precisamos para construir o seu site. Aqui está um resumo das suas respostas:',
+    skipLabel: 'Pular esta pergunta ↓',
+    summaryLabels: {
+      nome: '🏢 Nome / Empresa',
+      nacionalidade: '🌍 Nacionalidade',
+      area: '🔧 Área',
+      regioes: '📍 Estados',
+      cidadePrincipal: '🏙️ Estado principal',
+      servicos: '🛠️ Serviços',
+      dias: '📅 Dias',
+      horario: '🕐 Horário',
+      emergencias: '🚨 Emergências',
+      orcamento: '💰 Orçamento',
+      experiencia: '📆 Experiência',
+      totalTrabalhos: '🏆 Total trabalhos',
+      contacto: '📱 Celular / WhatsApp',
+      email: '📧 E-mail',
+      trabalhosMes: '📊 Por mês',
+      avaliacoes: '⭐ Avaliações'
+    }
+  }
+};
+
+let selectedAreaKey = null;
 let selectedRegions = [];
 let selectedServices = [];
 let counterExp = 5;
-let contactType = 'whatsapp';
-let currentRadios = {};
+let navHistory = [];
+let autoTimer = null;
+let servicesAreaKey = null;
+let daysInitialized = false;
 
-function updateProgress(answered) {
-  const pct = Math.round((answered / TOTAL) * 100);
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function updateProgress(step) {
+  const pct = Math.round((step / TOTAL) * 100);
   document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressCount').textContent = answered + ' / ' + TOTAL;
+  document.getElementById('progressCount').textContent = step + ' / ' + TOTAL;
+}
+
+function updateBackButton() {
+  const backBtn = document.getElementById('btn-back');
+  const label = document.getElementById('progressLabel');
+  const canGoBack = navHistory.length > 0;
+  backBtn.classList.toggle('hidden', !canGoBack);
+  label.classList.toggle('hidden', canGoBack);
 }
 
 function showScreen(id) {
@@ -1023,83 +1284,244 @@ function showScreen(id) {
   if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 
+function getLocale() {
+  return data.nacionalidade === 'Brasileira' ? 'BR' : 'PT';
+}
+
+function applyLocaleCopy() {
+  const loc = getLocale();
+  const c = LOCALE_COPY[loc];
+
+  document.getElementById('q2-title').textContent = c.q2Title;
+  document.getElementById('q2-hint').textContent = c.q2Hint;
+  document.getElementById('area-label-plumbing').textContent = AREA_LABELS[loc].plumbing;
+
+  document.getElementById('q3-title').textContent = c.q3Title;
+  document.getElementById('q3-hint').textContent = c.q3Hint;
+  document.getElementById('region-search').placeholder = c.regionSearchPlaceholder;
+
+  document.getElementById('q4-title').textContent = c.q4Title;
+  document.getElementById('q5-title').innerHTML = c.q5Title;
+  document.getElementById('q5-hint').textContent = c.q5Hint;
+
+  document.getElementById('q6-title').textContent = c.q6Title;
+  document.getElementById('q6-hint').textContent = c.q6Hint;
+
+  document.getElementById('q7-title').textContent = c.q7Title;
+  document.getElementById('q7-hint').textContent = c.q7Hint;
+
+  document.getElementById('q8-title').textContent = c.q8Title;
+  document.getElementById('q8-hint').textContent = c.q8Hint;
+
+  document.getElementById('q9-title').textContent = c.q9Title;
+  document.getElementById('q9-hint').textContent = c.q9Hint;
+  document.getElementById('q9-opt1-label').textContent = c.q9Opt1Label;
+  document.getElementById('q9-opt1-sub').textContent = c.q9Opt1Sub;
+  document.getElementById('q9-opt2-sub').textContent = c.q9Opt2Sub;
+  if (data.orcamento && document.querySelector('#screen-q9 [data-radio-key="free"]').classList.contains('selected')) {
+    data.orcamento = c.q9Opt1Label;
+  }
+
+  document.getElementById('q10-title').textContent = c.q10Title;
+  document.getElementById('q10-hint').textContent = c.q10Hint;
+
+  document.getElementById('q11-title').textContent = c.q11Title;
+  document.getElementById('q11-hint').textContent = c.q11Hint;
+
+  document.getElementById('q12-title').textContent = c.q12Title;
+  document.getElementById('q12-hint').textContent = c.q12Hint;
+  document.getElementById('input-name').placeholder = c.namePlaceholder;
+
+  document.getElementById('q13-title').textContent = c.q13Title;
+  document.getElementById('q13-hint').textContent = c.q13Hint;
+  document.getElementById('input-phone').placeholder = c.phonePlaceholder;
+
+  document.getElementById('q14-title').textContent = c.q14Title;
+  document.getElementById('q14-hint').textContent = c.q14Hint;
+  document.getElementById('input-email').placeholder = c.emailPlaceholder;
+
+  document.getElementById('q15-title').textContent = c.q15Title;
+  document.getElementById('q15-hint').textContent = c.q15Hint;
+
+  document.getElementById('q16-title').textContent = c.q16Title;
+  document.getElementById('q16-hint').textContent = c.q16Hint;
+  document.getElementById('q16-tip').innerHTML = c.q16Tip;
+
+  document.getElementById('finish-sub').textContent = c.finishSub;
+
+  document.querySelectorAll('.btn-skip').forEach((btn, idx) => {
+    if (idx === 0) return; // Q1 keep default before nationality is selected
+    btn.textContent = c.skipLabel;
+  });
+}
+
 function startQuiz() {
+  clearTimeout(autoTimer);
+  navHistory = [];
   current = 1;
+  applyLocaleCopy();
   updateProgress(0);
+  updateBackButton();
   showScreen('screen-q1');
 }
 
 function next(q) {
+  clearTimeout(autoTimer);
   collectData(q);
+  navHistory.push(q);
+
+  // Smart optimization: if exactly 1 region was chosen in Q3, auto-fill primary city and skip Q4
+  if (q === 3 && selectedRegions.length === 1) {
+    data.cidadePrincipal = selectedRegions[0];
+    current = 5;
+    updateProgress(4);
+    updateBackButton();
+    showScreen('screen-q5');
+    prepareScreen(5);
+    return;
+  }
+
   current = q + 1;
   if (current > TOTAL) { showFinish(); return; }
-  updateProgress(Object.keys(data).length);
+  updateProgress(current - 1);
+  updateBackButton();
   showScreen('screen-q' + current);
   prepareScreen(current);
 }
 
 function skip(q) {
+  clearTimeout(autoTimer);
+  if (q === 1) {
+    delete data.nacionalidade;
+    applyLocaleCopy();
+  }
+  if (q === 2) {
+    selectedAreaKey = null;
+    delete data.area;
+  }
+  if (q === 3) {
+    selectedRegions = [];
+    delete data.regioes;
+    delete data.cidadePrincipal;
+    renderRegionTags();
+  }
+  if (q === 6) delete data.dias;
+  if (q === 12) delete data.nome;
+  if (q === 13) delete data.contacto;
+  if (q === 14) delete data.email;
+
+  navHistory.push(q);
   current = q + 1;
   if (current > TOTAL) { showFinish(); return; }
-  updateProgress(Object.keys(data).length);
+  updateProgress(current - 1);
+  updateBackButton();
+  showScreen('screen-q' + current);
+  prepareScreen(current);
+}
+
+function goBack() {
+  clearTimeout(autoTimer);
+  if (!navHistory.length) return;
+
+  const sendBtn = document.getElementById('btn-send');
+  if (sendBtn && sendBtn.disabled) {
+    sendBtn.textContent = '📤 Enviar informações';
+    sendBtn.style.background = '';
+    sendBtn.disabled = false;
+  }
+
+  const prev = navHistory.pop();
+  current = prev;
+  updateProgress(current - 1);
+  updateBackButton();
   showScreen('screen-q' + current);
   prepareScreen(current);
 }
 
 function collectData(q) {
-  if (q === 3) { const v = document.getElementById('input-email').value; if(v) data.email = v; }
-  if (q === 4) { const v = document.getElementById('input-phone').value; if(v) data.contacto = v + ' (' + contactType + ')'; }
-  if (q === 5) { if(selectedRegions.length) data.regioes = selectedRegions.join(', '); }
-  if (q === 7) { const days = [...document.querySelectorAll('.day-btn.selected')].map(d=>d.dataset.day); if(days.length) data.dias = days.join(', '); }
-  if (q === 8) {
+  if (q === 3) {
+    if (selectedRegions.length) data.regioes = selectedRegions.join(', ');
+    else delete data.regioes;
+  }
+  if (q === 5) {
+    if (selectedServices.length) data.servicos = selectedServices.join(', ');
+    else delete data.servicos;
+  }
+  if (q === 6) {
+    const days = [...document.querySelectorAll('.day-btn.selected')].map(d => d.dataset.day);
+    if (days.length) data.dias = days.join(', ');
+    else delete data.dias;
+  }
+  if (q === 7) {
     const s = document.getElementById('hour-start').value;
     const e = document.getElementById('hour-end').value;
-    if(s && e) data.horario = s + ' – ' + e;
+    if (s && e) data.horario = s + ' – ' + e;
   }
-  if (q === 10) { if(selectedServices.length) data.servicos = selectedServices.join(', '); }
-  if (q === 12) { data.experiencia = counterExp + ' anos'; }
+  if (q === 10) {
+    data.experiencia = counterExp + ' anos';
+  }
+  if (q === 12) {
+    const name = document.getElementById('input-name').value.trim();
+    if (name) data.nome = name;
+    else delete data.nome;
+  }
+  if (q === 13) {
+    const phone = document.getElementById('input-phone').value.trim();
+    if (phone) data.contacto = phone;
+    else delete data.contacto;
+  }
+  if (q === 14) {
+    const email = document.getElementById('input-email').value.trim();
+    if (email) data.email = email;
+    else delete data.email;
+  }
 }
 
 function prepareScreen(q) {
-  if (q === 5) buildRegionDropdown();
-  if (q === 6) buildPrimaryCity();
-  if (q === 10) buildServicesList();
+  if (q === 3) buildRegionDropdown();
+  if (q === 4) buildPrimaryCity();
+  if (q === 5) buildServicesList();
+  if (q === 6) prepareDaysScreen();
+  if (q === 12) prepareNameScreen();
+  if (q === 13) preparePhoneScreen();
+  if (q === 14) prepareEmailScreen();
 }
 
-// Q1 — Area
-function selectArea(el) {
+// Q1 — Nationality
+function selectNationality(el) {
+  clearTimeout(autoTimer);
   document.querySelectorAll('#screen-q1 .option-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-  data.area = el.dataset.val;
-  setTimeout(() => next(1), 400);
+  const nextLoc = el.dataset.val === 'BR' ? 'BR' : 'PT';
+  const nextNat = nextLoc === 'BR' ? 'Brasileira' : 'Portuguesa';
+  if (data.nacionalidade && data.nacionalidade !== nextNat) {
+    selectedRegions = [];
+    delete data.regioes;
+    delete data.cidadePrincipal;
+    renderRegionTags();
+    selectedServices = [];
+    delete data.servicos;
+    servicesAreaKey = null;
+  }
+  data.nacionalidade = nextNat;
+  if (selectedAreaKey) {
+    data.area = AREA_LABELS[nextLoc][selectedAreaKey];
+  }
+  applyLocaleCopy();
+  autoTimer = setTimeout(() => next(1), 400);
 }
 
-// Q2 — Nationality
-function selectNationality(el) {
+// Q2 — Area
+function selectArea(el) {
+  clearTimeout(autoTimer);
   document.querySelectorAll('#screen-q2 .option-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-  data.nacionalidade = el.dataset.val === 'PT' ? 'Portuguesa' : 'Brasileira';
-  setTimeout(() => next(2), 400);
+  selectedAreaKey = el.dataset.area;
+  data.area = AREA_LABELS[getLocale()][selectedAreaKey];
+  autoTimer = setTimeout(() => next(2), 400);
 }
 
-// Q3 — Email
-function updateNext() {
-  const v = document.getElementById('input-email').value;
-  document.getElementById('btn-q3').disabled = !v.includes('@');
-}
-
-// Q4 — Contact
-function switchContact(type, el) {
-  contactType = type;
-  document.querySelectorAll('.contact-pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-}
-function updateNext4() {
-  const v = document.getElementById('input-phone').value;
-  document.getElementById('btn-q4').disabled = v.length < 7;
-}
-
-// Q5 — Regions
+// Q3 — Regions
 function getRegionList() {
   if (data.nacionalidade === 'Brasileira') return REGIONS_BR;
   return REGIONS_PT;
@@ -1113,13 +1535,24 @@ function filterRegions() {
   const q = document.getElementById('region-search').value.toLowerCase();
   const list = getRegionList().filter(r => r.toLowerCase().includes(q));
   const dd = document.getElementById('region-dropdown');
-  dd.innerHTML = list.map(r => {
+  dd.innerHTML = '';
+  list.forEach(r => {
     const checked = selectedRegions.includes(r);
-    return `<div class="region-option ${checked?'checked':''}" onclick="toggleRegion('${r}')">
-      <span class="opt-check">${checked ? '✓' : '○'}</span>
-      <span>${r}</span>
-    </div>`;
-  }).join('');
+    const opt = document.createElement('div');
+    opt.className = 'region-option' + (checked ? ' checked' : '');
+    opt.onclick = () => toggleRegion(r);
+
+    const checkSpan = document.createElement('span');
+    checkSpan.className = 'opt-check';
+    checkSpan.textContent = checked ? '✓' : '○';
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = r;
+
+    opt.appendChild(checkSpan);
+    opt.appendChild(labelSpan);
+    dd.appendChild(opt);
+  });
 }
 
 function toggleRegion(r) {
@@ -1134,71 +1567,115 @@ function toggleRegion(r) {
 
 function renderRegionTags() {
   const wrap = document.getElementById('region-tags');
-  wrap.innerHTML = selectedRegions.map(r =>
-    `<div class="region-tag" onclick="toggleRegion('${r}')">📍 ${r} <span class="remove">×</span></div>`
-  ).join('');
+  wrap.innerHTML = '';
+  selectedRegions.forEach(r => {
+    const tag = document.createElement('div');
+    tag.className = 'region-tag';
+    tag.onclick = () => toggleRegion(r);
+    tag.textContent = '📍 ' + r + ' ';
+    const rm = document.createElement('span');
+    rm.className = 'remove';
+    rm.textContent = '×';
+    tag.appendChild(rm);
+    wrap.appendChild(tag);
+  });
 }
 
-// Q6 — Primary city
+// Q4 — Primary city (large buttons, single choice)
 function buildPrimaryCity() {
-  const list = document.getElementById('primary-city-list');
+  const container = document.getElementById('primary-city-list');
+  const hint = document.getElementById('primary-city-hint');
+  const btn = document.getElementById('btn-q4');
+  const c = LOCALE_COPY[getLocale()];
+  container.innerHTML = '';
+
   if (!selectedRegions.length) {
-    list.innerHTML = '<p style="color:var(--text2);font-size:14px">Nenhuma região selecionada na pergunta anterior.</p>';
+    delete data.cidadePrincipal;
+    hint.textContent = c.q4EmptyHint;
+    const notice = document.createElement('div');
+    notice.className = 'empty-notice';
+    notice.textContent = c.q4EmptyNotice;
+    container.appendChild(notice);
+    btn.disabled = false;
     return;
   }
-  list.innerHTML = selectedRegions.map(r =>
-    `<div class="option-row" onclick="selectPrimaryCity(this, '${r}')">
-      <div class="radio-dot"></div>
-      <span class="row-icon">📍</span>
-      <span class="row-label">${r}</span>
-    </div>`
-  ).join('');
+
+  if (!selectedRegions.includes(data.cidadePrincipal)) {
+    delete data.cidadePrincipal;
+  }
+
+  hint.textContent = c.q4Hint;
+  const grid = document.createElement('div');
+  grid.className = 'options-grid cols-2';
+
+  selectedRegions.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'option-card city-card' + (data.cidadePrincipal === r ? ' selected' : '');
+    card.onclick = () => selectPrimaryCity(card, r);
+
+    const icon = document.createElement('span');
+    icon.className = 'option-icon';
+    icon.textContent = '📍';
+
+    const label = document.createElement('div');
+    label.className = 'option-label';
+    label.textContent = r;
+
+    card.appendChild(icon);
+    card.appendChild(label);
+    grid.appendChild(card);
+  });
+
+  container.appendChild(grid);
+  btn.disabled = !data.cidadePrincipal;
 }
 
 function selectPrimaryCity(el, city) {
-  document.querySelectorAll('#primary-city-list .option-row').forEach(r => {
-    r.classList.remove('selected');
-    r.querySelector('.radio-dot').style.background = '';
-    r.querySelector('.radio-dot').style.borderColor = '';
-  });
+  document.querySelectorAll('#primary-city-list .city-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
   data.cidadePrincipal = city;
+  document.getElementById('btn-q4').disabled = false;
 }
 
-// Q7 — Days
-function toggleDay(el) {
-  el.classList.toggle('selected');
-}
-
-// Q9, Q11, Q13, Q15 — Radio
-function selectRadio(el, q, val) {
-  const screen = document.getElementById('screen-q' + q);
-  screen.querySelectorAll('.option-row').forEach(r => {
-    r.classList.remove('selected');
-    const dot = r.querySelector('.radio-dot');
-    if (dot) { dot.style.background = ''; dot.style.borderColor = ''; }
-  });
-  el.classList.add('selected');
-  const qKeys = {9:'emergencias', 11:'orcamento', 13:'totalTrabalhos', 15:'avaliacoes'};
-  data[qKeys[q]] = val;
-  const btn = document.getElementById('btn-q' + q);
-  if (btn) btn.disabled = false;
-}
-
-// Q10 — Services
+// Q5 — Services
 function buildServicesList() {
-  const area = data.area;
+  const loc = getLocale();
+  const areaKey = loc + ':' + (selectedAreaKey || '__all__');
   const list = document.getElementById('services-list');
-  const services = area && SERVICES[area] ? SERVICES[area] : Object.values(SERVICES).flat();
+  if (servicesAreaKey === areaKey && list.children.length > 0) {
+    syncServicesDisabledState();
+    updateSelCounter();
+    return;
+  }
+  servicesAreaKey = areaKey;
+  const localeServices = SERVICES_BY_LOCALE[loc];
+  const services = selectedAreaKey && localeServices[selectedAreaKey]
+    ? localeServices[selectedAreaKey]
+    : Object.values(localeServices).flat();
   selectedServices = [];
   updateSelCounter();
-  list.innerHTML = services.map(s =>
-    `<div class="option-row" onclick="toggleService(this, '${s.label.replace(/'/g,"\\'")}')">
-      <div class="check-box"></div>
-      <span class="row-icon">${s.icon}</span>
-      <span class="row-label">${s.label}</span>
-    </div>`
-  ).join('');
+  list.innerHTML = '';
+  services.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'option-row';
+    row.onclick = () => toggleService(row, s.label);
+
+    const cb = document.createElement('div');
+    cb.className = 'check-box';
+
+    const icon = document.createElement('span');
+    icon.className = 'row-icon';
+    icon.textContent = s.icon;
+
+    const label = document.createElement('span');
+    label.className = 'row-label';
+    label.textContent = s.label;
+
+    row.appendChild(cb);
+    row.appendChild(icon);
+    row.appendChild(label);
+    list.appendChild(row);
+  });
 }
 
 function toggleService(el, label) {
@@ -1210,11 +1687,14 @@ function toggleService(el, label) {
     el.classList.add('selected');
     selectedServices.push(label);
   }
-  // Disable unselected if max reached
-  document.querySelectorAll('#services-list .option-row:not(.selected)').forEach(r => {
-    r.classList.toggle('disabled', selectedServices.length >= 4);
-  });
+  syncServicesDisabledState();
   updateSelCounter();
+}
+
+function syncServicesDisabledState() {
+  document.querySelectorAll('#services-list .option-row').forEach(r => {
+    r.classList.toggle('disabled', !r.classList.contains('selected') && selectedServices.length >= 4);
+  });
 }
 
 function updateSelCounter() {
@@ -1222,22 +1702,61 @@ function updateSelCounter() {
   if (c) c.innerHTML = `Selecionados: <strong>${selectedServices.length}</strong> / 4`;
 }
 
-function addCustomService() {
-  const inp = document.getElementById('custom-service');
-  const val = inp.value.trim();
-  if (!val || selectedServices.length >= 4) return;
-  const list = document.getElementById('services-list');
-  const el = document.createElement('div');
-  el.className = 'option-row selected';
-  el.onclick = () => toggleService(el, val);
-  el.innerHTML = `<div class="check-box" style="background:var(--accent);border-color:var(--accent)">✓</div><span class="row-icon">🔧</span><span class="row-label">${val}</span>`;
-  list.appendChild(el);
-  selectedServices.push(val);
-  updateSelCounter();
-  inp.value = '';
+// Q6 — Days
+const DAY_PRESETS = {
+  weekdays: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'],
+  mon_sat: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+  all: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+};
+
+function prepareDaysScreen() {
+  if (!daysInitialized) {
+    applyDayPreset('weekdays');
+    daysInitialized = true;
+  } else {
+    syncDayPresetHighlight();
+  }
 }
 
-// Q12 — Counter
+function applyDayPreset(presetKey) {
+  const days = DAY_PRESETS[presetKey] || [];
+  document.querySelectorAll('#days-grid .day-btn').forEach(btn => {
+    btn.classList.toggle('selected', days.includes(btn.dataset.day));
+  });
+  syncDayPresetHighlight();
+}
+
+function syncDayPresetHighlight() {
+  const selected = [...document.querySelectorAll('#days-grid .day-btn.selected')].map(d => d.dataset.day);
+  document.querySelectorAll('#screen-q6 .day-preset-btn').forEach(btn => {
+    const presetDays = DAY_PRESETS[btn.dataset.preset] || [];
+    const matches = presetDays.length === selected.length && presetDays.every(d => selected.includes(d));
+    btn.classList.toggle('selected', matches);
+  });
+}
+
+function toggleDay(el) {
+  el.classList.toggle('selected');
+  daysInitialized = true;
+  syncDayPresetHighlight();
+}
+
+// Q8, Q9, Q11, Q16 — Radio
+function selectRadio(el, q, val) {
+  const screen = document.getElementById('screen-q' + q);
+  screen.querySelectorAll('.option-row').forEach(r => {
+    r.classList.remove('selected');
+    const dot = r.querySelector('.radio-dot');
+    if (dot) { dot.style.background = ''; dot.style.borderColor = ''; }
+  });
+  el.classList.add('selected');
+  const qKeys = {8:'emergencias', 9:'orcamento', 11:'totalTrabalhos', 16:'avaliacoes'};
+  data[qKeys[q]] = val;
+  const btn = document.getElementById('btn-q' + q);
+  if (btn) btn.disabled = false;
+}
+
+// Q10 — Counter
 function changeCounter(type, delta) {
   if (type === 'exp') {
     counterExp = Math.max(0, Math.min(50, counterExp + delta));
@@ -1245,12 +1764,60 @@ function changeCounter(type, delta) {
   }
 }
 
-// Q14 — Card select
+// Q12, Q13, Q14 — Single-field contact steps with Enter-to-continue & autofocus
+function handleEnterNext(e, q, btnId) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const btn = document.getElementById(btnId);
+    if (btn && !btn.disabled) next(q);
+  }
+}
+
+function prepareNameScreen() {
+  updateNameBtn();
+  setTimeout(() => {
+    const inp = document.getElementById('input-name');
+    if (inp) inp.focus({ preventScroll: true });
+  }, 80);
+}
+
+function updateNameBtn() {
+  const name = document.getElementById('input-name').value.trim();
+  document.getElementById('btn-q12').disabled = name.length < 2;
+}
+
+function preparePhoneScreen() {
+  const phoneInput = document.getElementById('input-phone');
+  phoneInput.placeholder = LOCALE_COPY[getLocale()].phonePlaceholder;
+  updatePhoneBtn();
+  setTimeout(() => phoneInput.focus({ preventScroll: true }), 80);
+}
+
+function updatePhoneBtn() {
+  const phone = document.getElementById('input-phone').value.trim();
+  const digits = phone.replace(/\D/g, '');
+  document.getElementById('btn-q13').disabled = digits.length < 7;
+}
+
+function prepareEmailScreen() {
+  updateEmailBtn();
+  setTimeout(() => {
+    const inp = document.getElementById('input-email');
+    if (inp) inp.focus({ preventScroll: true });
+  }, 80);
+}
+
+function updateEmailBtn() {
+  const email = document.getElementById('input-email').value.trim();
+  document.getElementById('btn-q14').disabled = !email.includes('@');
+}
+
+// Q15 — Card select
 function selectCard(el, q, val) {
   const grid = el.closest('.options-grid');
   grid.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-  const qKeys = {14:'trabalhosMes'};
+  const qKeys = {15:'trabalhosMes'};
   data[qKeys[q]] = val;
   const btn = document.getElementById('btn-q' + q);
   if (btn) btn.disabled = false;
@@ -1259,51 +1826,83 @@ function selectCard(el, q, val) {
 // FINISH
 function showFinish() {
   updateProgress(TOTAL);
+  updateBackButton();
   showScreen('screen-finish');
   renderSummary();
 }
 
 function finishQuiz() {
-  collectData(15);
+  clearTimeout(autoTimer);
+  if (navHistory[navHistory.length - 1] !== 16) {
+    navHistory.push(16);
+  }
+  collectData(16);
   showFinish();
 }
 
 function renderSummary() {
-  const labels = {
-    area: '🔧 Área', nacionalidade: '🌍 Nacionalidade', email: '📧 Email',
-    contacto: '📱 Contacto', regioes: '📍 Regiões', cidadePrincipal: '🏙️ Cidade principal',
-    dias: '📅 Dias', horario: '🕐 Horário', emergencias: '🚨 Emergências',
-    servicos: '🛠️ Serviços', orcamento: '💶 Orçamento', experiencia: '📆 Experiência',
-    totalTrabalhos: '🏆 Total trabalhos', trabalhosMes: '📊 Por mês', avaliacoes: '⭐ Avaliações'
-  };
+  const labels = LOCALE_COPY[getLocale()].summaryLabels;
+  const order = Object.keys(labels);
+  const entries = order
+    .filter(k => data[k] !== undefined && data[k] !== '')
+    .map(k => [k, data[k]]);
+
   const wrap = document.getElementById('finish-summary');
-  wrap.innerHTML = Object.entries(data).map(([k, v]) =>
-    `<div class="summary-item"><span class="summary-key">${labels[k] || k}</span><span class="summary-val">${v}</span></div>`
+  wrap.innerHTML = entries.map(([k, v]) =>
+    `<div class="summary-item"><span class="summary-key">${labels[k] || k}</span><span class="summary-val">${escapeHtml(v)}</span></div>`
   ).join('') || '<p style="color:var(--text2);font-size:14px">Nenhuma resposta registada.</p>';
 }
 
 function sendData() {
-  // Preparar payload
   const payload = { ...data, timestamp: new Date().toISOString() };
   const json = JSON.stringify(payload, null, 2);
-  // Log para console (substituir por fetch para Airtable/Supabase)
   console.log('BRIEFING DATA:', json);
-  // Simulação de envio
-  const btn = document.querySelector('#screen-finish .btn-primary');
+  const btn = document.getElementById('btn-send');
   btn.textContent = '✅ Enviado com sucesso!';
   btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
   btn.disabled = true;
 }
 
 function restartQuiz() {
+  clearTimeout(autoTimer);
   data = {};
+  selectedAreaKey = null;
   selectedRegions = [];
   selectedServices = [];
+  navHistory = [];
+  servicesAreaKey = null;
+  daysInitialized = false;
   counterExp = 5;
   current = 0;
+  applyLocaleCopy();
+
+  document.getElementById('input-name').value = '';
+  document.getElementById('input-phone').value = '';
+  document.getElementById('input-email').value = '';
+  document.getElementById('region-search').value = '';
+  document.getElementById('hour-start').value = '';
+  document.getElementById('hour-end').value = '';
+  document.getElementById('exp-display').innerHTML = '5<span>anos de experiência</span>';
+  renderRegionTags();
+
+  document.querySelectorAll('.option-card, .option-row, .day-btn, .day-preset-btn').forEach(el => {
+    el.classList.remove('selected', 'disabled');
+  });
+  ['btn-q8', 'btn-q9', 'btn-q11', 'btn-q12', 'btn-q13', 'btn-q14', 'btn-q15', 'btn-q16'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.disabled = true;
+  });
+
+  const sendBtn = document.getElementById('btn-send');
+  if (sendBtn) {
+    sendBtn.textContent = '📤 Enviar informações';
+    sendBtn.style.background = '';
+    sendBtn.disabled = false;
+  }
+
   updateProgress(0);
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-intro').classList.add('active');
+  updateBackButton();
+  showScreen('screen-intro');
 }
 </script>
 </body>
