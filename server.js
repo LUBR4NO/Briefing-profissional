@@ -30,9 +30,14 @@ app.post('/api/briefing', async (req, res) => {
         body: JSON.stringify({ fields })
       }
     );
-    if (!r.ok) return res.status(502).json({ error: await r.text() });
+    if (!r.ok) {
+      const errorBody = await r.text();
+      console.error(`[POST /api/briefing] Airtable error HTTP ${r.status}:`, errorBody);
+      return res.status(502).json({ error: errorBody });
+    }
     res.json({ ok: true });
   } catch (e) {
+    console.error('[POST /api/briefing] Airtable fetch exception:', e?.message || String(e), e?.stack || '');
     res.status(500).json({ error: 'falha ao contactar o Airtable' });
   }
 });
