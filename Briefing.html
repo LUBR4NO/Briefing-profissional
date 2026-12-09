@@ -2928,11 +2928,24 @@ function renderSummary() {
   });
 }
 
-function sendData() {
+async function sendData() {
   const c = LOCALE_COPY[getLocale()];
-  const payload = { ...data, timestamp: new Date().toISOString() };
-  const json = JSON.stringify(payload, null, 2);
-  console.log('BRIEFING DATA:', json);
+  const btn = document.getElementById('btn-send');
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/briefing', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, timestamp: new Date().toISOString() })
+    });
+    if (!res.ok) throw new Error('Erro ' + res.status);
+  } catch (err) {
+    console.error(err);
+    btn.disabled = false;
+    alert('Erro ao enviar. Tenta novamente.');
+    return;
+  }
 
   document.getElementById('thanks-title').textContent = c.thanksTitle;
   document.getElementById('thanks-lead').textContent = c.thanksLead;
@@ -2941,7 +2954,7 @@ function sendData() {
   updateProgress(TOTAL);
   updateBackButton(true);
   showScreen('screen-thanks', 'forward');
-}
+  }
 
 function restartQuiz() {
   clearTimeout(autoTimer);
