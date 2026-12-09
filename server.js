@@ -37,12 +37,12 @@ app.post('/api/briefing', async (req, res) => {
   }
 });
 
-app.get(['/', '/Briefing.html'], (_req, res) => {
-  res.sendFile(path.join(__dirname, 'Briefing.html'));
+app.get(['/', '/index.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.use((_req, res) => {
-  res.sendFile(path.join(__dirname, 'Briefing.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {
