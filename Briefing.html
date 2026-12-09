@@ -8,111 +8,141 @@
 <meta property="og:title" content="Briefing Profissional">
 <meta property="og:description" content="Briefing para recolha de dados de profissionais ou empresas na área de home services.">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3347;
-    --accent: #4f7cff;
-    --accent2: #7c5cfc;
-    --green: #22c55e;
-    --text: #f0f2ff;
-    --text2: #9099b8;
-    --text3: #5a6180;
+    --bg: #f6f7fa;
+    --surface: #ffffff;
+    --surface2: #eef1f6;
+    --border: #dfe4ee;
+    --border-strong: #c5cedd;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --accent-border: rgba(29, 78, 216, 0.35);
+    --green: #15803d;
+    --green-soft: rgba(21, 128, 61, 0.1);
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #64748b;
     --radius: 14px;
-    --radius-sm: 8px;
-    --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --transition: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    -webkit-font-smoothing: antialiased;
     padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
   }
 
-  /* TOP BAR */
+  .num, .progress-count, .counter-display, .q-step {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* TOP BAR (compact, <= 8% mobile viewport) */
   .top-bar {
     width: 100%;
-    max-width: 640px;
-    padding: 20px 24px 0;
     position: sticky;
     top: 0;
-    background: var(--bg);
-    z-index: 10;
+    background: rgba(246, 247, 250, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+  }
+
+  .top-bar-inner {
+    width: 100%;
+    max-width: 680px;
+    padding: 10px 20px 8px;
   }
 
   .progress-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    min-height: 36px;
+    margin-bottom: 6px;
+    min-height: 32px;
+    gap: 12px;
   }
 
   .top-left {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
   }
 
   .btn-back {
-    background: none;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text2);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
+    font-family: var(--font-body);
+    font-size: 13px;
     font-weight: 600;
-    padding: 7px 12px;
-    min-height: 36px;
+    padding: 5px 10px;
+    min-height: 32px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     transition: all var(--transition);
     white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-back svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
   }
 
   .btn-back:hover {
     border-color: var(--accent);
-    color: var(--text);
-    background: var(--surface);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
-  .btn-back.hidden {
-    display: none;
-  }
-
-  .progress-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text2);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
+  .btn-back.hidden,
   .progress-label.hidden {
     display: none;
   }
 
+  .progress-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
   .progress-count {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--accent);
+    white-space: nowrap;
   }
 
   .progress-track {
     width: 100%;
-    height: 5px;
+    height: 4px;
     background: var(--border);
     border-radius: 99px;
     overflow: hidden;
@@ -120,137 +150,186 @@
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    background: var(--accent);
     border-radius: 99px;
-    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     width: 0%;
   }
 
   /* WRAPPER */
   .quiz-wrap {
     width: 100%;
-    max-width: 640px;
-    padding: 32px 24px 48px;
+    max-width: 680px;
+    padding: 32px 20px 56px;
     flex: 1;
   }
 
-  /* SCREENS */
+  /* SCREENS & DIRECTIONAL TRANSITIONS */
   .screen { display: none; }
-  .screen.active { display: block; animation: fadeUp 0.3s ease; }
+  .screen.active { display: block; animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .screen.active.dir-forward { animation: slideInRight 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .screen.active.dir-back { animation: slideInLeft 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-18px); }
+    to   { opacity: 1; transform: translateX(0); }
   }
 
   /* INTRO */
-  .intro-icon {
-    font-size: 52px;
-    margin-bottom: 20px;
-    display: block;
+  .intro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 36px 28px 32px;
+    box-shadow: var(--shadow-md);
     text-align: center;
   }
 
+  .intro-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .intro-mark svg {
+    width: 28px;
+    height: 28px;
+  }
+
   .intro-title {
-    font-size: 26px;
-    font-weight: 700;
-    text-align: center;
-    line-height: 1.25;
-    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 4vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 14px;
+    text-wrap: balance;
   }
 
   .intro-sub {
     font-size: 15px;
     color: var(--text2);
-    text-align: center;
     line-height: 1.6;
-    margin-bottom: 32px;
+    max-width: 48ch;
+    margin: 0 auto 24px;
   }
 
-  .intro-pills {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-  }
-
-  .intro-pill {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 99px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text2);
+  .intro-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text3);
+    margin-bottom: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
   }
 
-  /* QUESTION */
+  .meta-sep {
+    color: var(--border-strong);
+  }
+
+  /* QUESTION HEADER */
   .q-step {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
   }
 
   .q-title {
-    font-size: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 3.2vw, 1.625rem);
     font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 8px;
+    text-wrap: balance;
   }
 
   .q-hint {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text2);
     margin-bottom: 24px;
-    line-height: 1.5;
+    line-height: 1.55;
+  }
+
+  .q-limit-note {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text3);
+    margin-left: 6px;
+    white-space: nowrap;
   }
 
   /* OPTIONS GRID */
   .options-grid {
     display: grid;
-    gap: 10px;
-    margin-bottom: 28px;
+    gap: 12px;
+    margin-bottom: 26px;
   }
 
   .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-  .options-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 
   .option-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 14px;
+    padding: 20px 14px;
     cursor: pointer;
-    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
     text-align: center;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     position: relative;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .option-card:hover {
     border-color: var(--accent);
-    background: var(--surface2);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
     transform: translateY(-1px);
   }
 
   .option-card.selected {
     border-color: var(--accent);
-    background: rgba(79, 124, 255, 0.12);
+    background: var(--accent-soft);
+    box-shadow: none;
   }
 
   .option-card.selected::after {
     content: '✓';
     position: absolute;
-    top: 8px; right: 10px;
-    font-size: 12px;
+    top: 10px;
+    right: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--accent);
   }
@@ -260,47 +339,183 @@
     pointer-events: none;
   }
 
-  .option-icon { font-size: 28px; display: block; margin-bottom: 8px; }
-  .option-label { font-size: 14px; font-weight: 600; line-height: 1.3; }
-  .option-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
+  .option-flag {
+    font-size: 30px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* SEMANTIC SVG ICON TONES */
+  .tone-blue    { --tone-bg: rgba(29, 78, 216, 0.11);  --tone-fg: #1d4ed8; }
+  .tone-cyan    { --tone-bg: rgba(8, 145, 178, 0.12);  --tone-fg: #0e7490; }
+  .tone-teal    { --tone-bg: rgba(13, 148, 136, 0.12); --tone-fg: #0f766e; }
+  .tone-emerald { --tone-bg: rgba(21, 128, 61, 0.12);  --tone-fg: #15803d; }
+  .tone-amber   { --tone-bg: rgba(217, 119, 6, 0.13);  --tone-fg: #b45309; }
+  .tone-orange  { --tone-bg: rgba(234, 88, 12, 0.12);  --tone-fg: #c2410c; }
+  .tone-rose    { --tone-bg: rgba(220, 38, 38, 0.11);  --tone-fg: #b91c1c; }
+  .tone-indigo  { --tone-bg: rgba(67, 56, 202, 0.11);  --tone-fg: #4338ca; }
+  .tone-slate   { --tone-bg: rgba(71, 85, 105, 0.11);  --tone-fg: #475569; }
+
+  .option-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--tone-bg, var(--surface2));
+    color: var(--tone-fg, var(--text2));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+  }
+
+  .option-icon-box svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .option-card.selected .option-icon-box:not([class*="tone-"]),
+  .option-card:hover .option-icon-box:not([class*="tone-"]) {
+    background: rgba(29, 78, 216, 0.12);
+    color: var(--accent);
+  }
+
+  .option-card:hover .option-icon-box[class*="tone-"] {
+    transform: scale(1.04);
+  }
+
+  .option-label {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .option-sub {
+    font-size: 13px;
+    color: var(--text3);
+    margin-top: 3px;
+  }
 
   /* OPTIONS LIST (1 col) */
-  .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
 
   .option-row {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 14px 16px;
+    min-height: 58px;
     cursor: pointer;
-    transition: border-color var(--transition), background var(--transition);
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    box-shadow: var(--shadow-sm);
   }
 
-  .option-row:hover { border-color: var(--accent); background: var(--surface2); }
-  .option-row.selected { border-color: var(--accent); background: rgba(79,124,255,0.1); }
-  .option-row.selected .radio-dot { background: var(--accent); border-color: var(--accent); }
-  .option-row.selected .check-box { background: var(--accent); border-color: var(--accent); }
+  .option-row:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .option-row.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+
+  .option-row.selected .radio-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 3px #ffffff;
+  }
+
+  .option-row.selected .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
   .option-row.selected .check-box::after { content: '✓'; }
 
-  .radio-dot, .check-box {
-    width: 20px; height: 20px; min-width: 20px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    transition: all var(--transition);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; color: white;
+  .option-row.disabled {
+    opacity: 0.45;
+    pointer-events: none;
   }
 
-  .check-box { border-radius: 5px; }
+  .radio-dot, .check-box {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+  }
 
-  .row-icon { font-size: 22px; }
-  .row-label { font-size: 15px; font-weight: 500; flex: 1; }
-  .row-sub { font-size: 12px; color: var(--text2); display: block; margin-top: 1px; }
+  .check-box { border-radius: 6px; }
+
+  .row-icon-box {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+    background: var(--tone-bg, var(--surface2));
+    color: var(--tone-fg, var(--text2));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+  }
+
+  .row-icon-box svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .option-row.selected .row-icon-box:not([class*="tone-"]) {
+    background: rgba(29, 78, 216, 0.14);
+    color: var(--accent);
+  }
+
+  .option-row:hover .row-icon-box[class*="tone-"] {
+    transform: scale(1.04);
+  }
+
+  .row-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+    line-height: 1.35;
+  }
+
+  .row-sub {
+    font-size: 13px;
+    color: var(--text2);
+    display: block;
+    margin-top: 2px;
+  }
 
   /* DAYS PRESETS & GRID */
   .day-presets {
@@ -317,7 +532,7 @@
     padding: 11px 8px;
     min-height: 46px;
     color: var(--text2);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 600;
     line-height: 1.25;
@@ -327,19 +542,20 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    box-shadow: var(--shadow-sm);
     -webkit-tap-highlight-color: transparent;
   }
 
   .day-preset-btn:hover {
     border-color: var(--accent);
     color: var(--text);
-    background: var(--surface2);
   }
 
   .day-preset-btn.selected {
     border-color: var(--accent);
-    background: rgba(79,124,255,0.14);
+    background: var(--accent-soft);
     color: var(--accent);
+    box-shadow: none;
   }
 
   .days-grid {
@@ -352,7 +568,7 @@
   .day-btn {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     padding: 12px 4px;
     min-height: 48px;
     display: flex;
@@ -362,242 +578,634 @@
     transition: all var(--transition);
     text-align: center;
     user-select: none;
+    box-shadow: var(--shadow-sm);
     -webkit-tap-highlight-color: transparent;
   }
 
   .day-btn:hover { border-color: var(--accent); }
-  .day-btn.selected { border-color: var(--accent); background: rgba(79,124,255,0.12); }
-  .day-abbr { font-size: 13px; font-weight: 700; color: var(--text2); display: block; }
+  .day-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+  .day-abbr {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text2);
+    display: block;
+  }
   .day-btn.selected .day-abbr { color: var(--accent); }
 
-  /* TIME RANGE */
-  .time-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-
-  .time-sep { font-size: 20px; color: var(--text3); }
-
-  /* TEXT INPUT */
+  /* TEXT INPUT & SELECT */
   .text-input {
     width: 100%;
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 14px 16px;
+    min-height: 50px;
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 15px;
     outline: none;
-    transition: border-color var(--transition);
-    margin-bottom: 28px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
   }
 
-  .text-input:focus { border-color: var(--accent); }
+  .text-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
   .text-input::placeholder { color: var(--text3); }
 
-  select.text-input { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239099b8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  select.text-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    font-variant-numeric: tabular-nums;
+  }
 
   /* COUNTER SELECT */
-  .counter-select { margin-bottom: 28px; }
-  .counter-label { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .counter-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+
   .counter-display {
-    font-size: 48px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 800;
     color: var(--accent);
     text-align: center;
-    padding: 20px 0;
+    padding-bottom: 20px;
     line-height: 1;
   }
-  .counter-display span { font-size: 16px; color: var(--text2); display: block; margin-top: 6px; font-weight: 500; }
-  .counter-btns { display: flex; gap: 8px; justify-content: center; }
+
+  .counter-display span {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text2);
+    display: block;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .counter-btns { display: flex; gap: 12px; justify-content: center; }
+
   .counter-btn {
     background: var(--surface2);
     border: 1.5px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    padding: 10px 24px;
+    min-height: 48px;
+    min-width: 68px;
     color: var(--text);
-    font-size: 20px;
+    font-size: 22px;
+    font-weight: 600;
     cursor: pointer;
     transition: all var(--transition);
-    min-width: 56px;
     text-align: center;
   }
-  .counter-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .counter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
 
   /* INLINE MULTI-REGION */
-  .region-wrap { margin-bottom: 28px; }
+  .region-wrap { margin-bottom: 24px; }
+
   .region-search {
     width: 100%;
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 12px 16px 12px 42px;
+    min-height: 48px;
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 14px;
     outline: none;
-    transition: border-color var(--transition);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a6180' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+    transition: border-color var(--transition), box-shadow var(--transition);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: 14px center;
     margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
   }
-  .region-search:focus { border-color: var(--accent); }
+
+  .region-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
 
   .region-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    min-height: 36px;
+    gap: 8px;
     margin-bottom: 10px;
   }
 
+  .region-tags:empty {
+    display: none;
+  }
+
   .region-tag {
-    background: rgba(79,124,255,0.15);
-    border: 1px solid var(--accent);
-    border-radius: 99px;
-    padding: 5px 12px 5px 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--accent);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     transition: all var(--transition);
+    min-height: 36px;
   }
-  .region-tag:hover { background: rgba(79,124,255,0.25); }
-  .region-tag .remove { font-size: 15px; line-height: 1; color: var(--accent); font-weight: 700; }
+
+  .region-tag:hover { background: rgba(29, 78, 216, 0.14); }
+  .region-tag svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .region-tag .remove { font-size: 16px; line-height: 1; font-weight: 700; margin-left: 2px; }
 
   .region-dropdown {
-    background: var(--surface2);
+    background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     overflow: hidden;
-    max-height: 200px;
+    max-height: 220px;
     overflow-y: auto;
+    box-shadow: var(--shadow-sm);
   }
 
   .region-option {
-    padding: 11px 16px;
+    padding: 12px 16px;
     font-size: 14px;
     cursor: pointer;
     transition: background var(--transition);
-    display: flex; align-items: center; gap: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    min-height: 46px;
   }
-  .region-option:hover { background: var(--border); color: var(--text); }
-  .region-option.checked { color: var(--accent); }
-  .region-option .opt-check { font-size: 14px; }
-  .region-option strong { font-weight: 600; color: var(--text); }
+
+  .region-option:last-child { border-bottom: none; }
+  .region-option:hover { background: var(--surface2); color: var(--text); }
+  .region-option.checked { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+  .region-option .opt-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+  .region-option.checked .opt-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
 
   /* BUTTONS */
+  .screen-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .btn-primary {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white;
-    font-family: 'Inter', sans-serif;
+    min-height: 50px;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: var(--font-display);
     font-size: 15px;
     font-weight: 700;
-    padding: 16px;
+    padding: 14px 20px;
     border: none;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: opacity var(--transition), transform var(--transition);
+    transition: background var(--transition), transform var(--transition), opacity var(--transition);
     text-align: center;
   }
-  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  .btn-primary svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-primary.sent { background: var(--green); }
 
   .btn-skip {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 44px;
     background: none;
     border: none;
     color: var(--text3);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 500;
-    padding: 12px;
+    padding: 10px 16px;
     cursor: pointer;
     text-align: center;
-    margin-top: 8px;
     transition: color var(--transition);
   }
-  .btn-skip:hover { color: var(--text2); }
+  .btn-skip:hover { color: var(--text); }
 
   .btn-secondary {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    background: var(--surface2);
+    min-height: 48px;
+    background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 18px;
     cursor: pointer;
     transition: all var(--transition);
     text-align: center;
   }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-secondary svg { width: 16px; height: 16px; }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-  /* THANK YOU */
-  .finish-wrap {
-    text-align: center;
-    padding: 20px 0;
+  /* FINISH & EDITABLE ACCORDION SUMMARY BLOCKS */
+  #screen-finish {
+    padding-bottom: 84px;
   }
 
-  .finish-icon { font-size: 72px; display: block; margin-bottom: 24px; }
+  .finish-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
 
-  .finish-title {
-    font-size: 26px;
-    font-weight: 700;
+  .finish-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 12px;
   }
 
+  .finish-mark svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .finish-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
   .finish-sub {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text2);
-    line-height: 1.6;
-    margin-bottom: 32px;
+    line-height: 1.55;
+    max-width: 50ch;
+    margin: 0 auto;
   }
 
   .finish-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .summary-block {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition);
+  }
+
+  .summary-block.open {
+    border-color: var(--border-strong);
+  }
+
+  .summary-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface2);
+    min-height: 52px;
+  }
+
+  .summary-block.open .summary-block-head {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-block-toggle {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 13px 8px 13px 16px;
+    min-height: 52px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     text-align: left;
-    margin-bottom: 28px;
-    max-height: 320px;
-    overflow-y: auto;
+    font-family: var(--font-display);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .summary-block-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .summary-block-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--tone-bg, var(--accent-soft));
+    color: var(--tone-fg, var(--accent));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .summary-block-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .summary-block-count {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--text3);
+    flex-shrink: 0;
+    transition: transform var(--transition);
+  }
+
+  .summary-block.open .summary-chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .btn-edit-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 10px;
+    min-height: 32px;
+    margin-right: 12px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-edit-block svg { width: 13px; height: 13px; }
+  .btn-edit-block:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .summary-block-body {
+    display: none;
+    padding: 4px 18px;
+  }
+
+  .summary-block.open .summary-block-body {
+    display: block;
+    animation: accordionFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes accordionFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
   .summary-item {
     display: flex;
-    gap: 10px;
-    padding: 8px 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 14px;
   }
+
   .summary-item:last-child { border-bottom: none; }
-  .summary-key { color: var(--text2); min-width: 100px; }
-  .summary-val { color: var(--text); font-weight: 500; word-break: break-word; }
+
+  .summary-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .summary-key {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+  }
+
+  .summary-val {
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .btn-edit-row {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px 8px;
+    min-height: 32px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+
+  .btn-edit-row svg { width: 13px; height: 13px; }
+  .btn-edit-row:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .summary-empty {
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--text3);
+  }
+
+  .finish-secondary-actions {
+    margin-bottom: 10px;
+  }
+
+  .finish-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    background: rgba(246, 247, 250, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+  }
+
+  .finish-sticky-inner {
+    width: 100%;
+    max-width: 680px;
+    padding: 8px 20px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .finish-sticky-inner .btn-primary {
+    min-height: 46px;
+    padding: 11px 20px;
+  }
+
+  /* THANK YOU SCREEN */
+  .thanks-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 44px 28px 40px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .thanks-mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--green-soft);
+    border: 1px solid rgba(21, 128, 61, 0.22);
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    animation: thanksPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .thanks-mark svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  @keyframes thanksPop {
+    from { opacity: 0; transform: scale(0.86); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .thanks-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3.8vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.22;
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+
+  .thanks-sub {
+    max-width: 46ch;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .thanks-lead {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .thanks-body {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
 
   /* PRIMARY CITY LARGE CARDS */
   .city-card {
     min-height: 92px;
-    padding: 20px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    padding: 18px 14px;
   }
   .city-card .option-label {
     font-size: 15px;
@@ -611,21 +1219,31 @@
     color: var(--text2);
     font-size: 14px;
     line-height: 1.5;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   /* INFO BOX */
   .info-box {
-    background: rgba(79,124,255,0.07);
-    border: 1px solid rgba(79,124,255,0.25);
-    border-radius: 10px;
-    padding: 12px 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
     font-size: 13px;
     color: var(--text2);
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
   }
-  .info-box strong { color: var(--accent); }
+  .info-box svg {
+    width: 18px;
+    height: 18px;
+    color: #d97706;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .info-box strong { color: var(--text); }
 
   /* HOUR RANGE */
   .hour-grid {
@@ -633,35 +1251,50 @@
     grid-template-columns: 1fr auto 1fr;
     gap: 10px;
     align-items: center;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
-  .hour-sep { text-align: center; color: var(--text3); font-weight: 700; padding-top: 20px; }
-  .hour-label { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-
-  /* BADGE MAX */
-  .badge-max {
-    display: inline-block;
-    background: rgba(79,124,255,0.15);
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 9px;
-    border-radius: 99px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-
-  /* CHECKBOX MARKER INDICATOR */
-  .sel-counter {
+  .hour-sep { text-align: center; color: var(--text3); font-weight: 700; padding-top: 22px; }
+  .hour-label {
     font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+
+  /* SELECTION COUNTER */
+  .sel-counter {
+    font-size: 13px;
     color: var(--text2);
     margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
   }
   .sel-counter strong { color: var(--accent); }
 
-  button:focus-visible, input:focus-visible, select:focus-visible, .option-card:focus-visible, .option-row:focus-visible, .day-btn:focus-visible, .day-preset-btn:focus-visible {
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  .option-card:focus-visible,
+  .option-row:focus-visible,
+  .day-btn:focus-visible,
+  .day-preset-btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  @media (max-width: 520px) {
+    .quiz-wrap { padding: 24px 16px 48px; }
+    .intro-card { padding: 28px 20px 24px; }
+    .options-grid.cols-3 { grid-template-columns: 1fr; }
+    .options-grid.cols-3 .option-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 14px;
+      padding: 14px 16px;
+    }
+    .options-grid.cols-3 .option-icon-box { margin-bottom: 0; }
+    .summary-block-head { padding: 12px 14px; }
+    .summary-block-body { padding: 4px 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -672,15 +1305,20 @@
 <body>
 
 <div class="top-bar">
-  <div class="progress-meta">
-    <div class="top-left">
-      <button type="button" class="btn-back hidden" id="btn-back" onclick="goBack()" aria-label="Voltar para a pergunta anterior">← Voltar</button>
-      <span class="progress-label" id="progressLabel">Briefing</span>
+  <div class="top-bar-inner">
+    <div class="progress-meta">
+      <div class="top-left">
+        <button type="button" class="btn-back hidden" id="btn-back" onclick="goBack()" aria-label="Voltar para a pergunta anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span id="btn-back-text">Voltar</span>
+        </button>
+        <span class="progress-label" id="progressLabel">Briefing Profissional</span>
+      </div>
+      <span class="progress-count" id="progressCount">0 / 16</span>
     </div>
-    <span class="progress-count" id="progressCount">0 / 16</span>
-  </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
   </div>
 </div>
 
@@ -688,15 +1326,21 @@
 
   <!-- INTRO -->
   <div class="screen active" id="screen-intro">
-    <span class="intro-icon">📋</span>
-    <h1 class="intro-title">Vamos conhecer<br>o teu trabalho</h1>
-    <p class="intro-sub">Responde a algumas perguntas rápidas. Vamos usar as informações para tornar o teu website personalizado ou único.</p>
-    <div class="intro-pills">
-      <div class="intro-pill">⚡ Rápido e Fácil</div>
-      <div class="intro-pill">⏭ Podes saltar</div>
-      <div class="intro-pill">Menos de 2 min</div>
+    <div class="intro-card">
+      <span class="intro-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+      </span>
+      <h1 class="intro-title">Vamos conhecer o teu trabalho</h1>
+      <p class="intro-sub">Responde a algumas perguntas rápidas. Vamos usar as informações para tornar o teu website personalizado ou único.</p>
+      <div class="intro-meta">
+        <span>Rápido e fácil</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Podes saltar</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Menos de 2 min</span>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Começar agora →</button>
     </div>
-    <button class="btn-primary" onclick="startQuiz()">Começar agora →</button>
   </div>
 
   <!-- Q1: Nacionalidade -->
@@ -705,16 +1349,18 @@
     <h2 class="q-title">Qual é a tua nacionalidade?</h2>
     <p class="q-hint">Isso vai adaptar o idioma e as regiões disponíveis.</p>
     <div class="options-grid cols-2">
-      <div class="option-card" data-val="PT" onclick="selectNationality(this)">
-        <span class="option-icon">🇵🇹</span>
+      <div class="option-card" data-val="PT" role="button" tabindex="0" onclick="selectNationality(this)" onkeydown="handleCardKey(event, this)">
+        <span class="option-flag" aria-hidden="true">🇵🇹</span>
         <div class="option-label">Portuguesa</div>
       </div>
-      <div class="option-card" data-val="BR" onclick="selectNationality(this)">
-        <span class="option-icon">🇧🇷</span>
+      <div class="option-card" data-val="BR" role="button" tabindex="0" onclick="selectNationality(this)" onkeydown="handleCardKey(event, this)">
+        <span class="option-flag" aria-hidden="true">🇧🇷</span>
         <div class="option-label">Brasileira</div>
       </div>
     </div>
-    <button class="btn-skip" onclick="skip(1)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-skip" onclick="skip(1)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q2: Área -->
@@ -723,61 +1369,75 @@
     <h2 class="q-title" id="q2-title">Qual é a tua área de atuação?</h2>
     <p class="q-hint" id="q2-hint">Escolhe a que melhor te descreve.</p>
     <div class="options-grid cols-3">
-      <div class="option-card" data-area="plumbing" onclick="selectArea(this)">
-        <span class="option-icon">🔧</span>
+      <div class="option-card" data-area="plumbing" role="button" tabindex="0" onclick="selectArea(this)" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
         <div class="option-label" id="area-label-plumbing">Canalização</div>
       </div>
-      <div class="option-card" data-area="hvac" onclick="selectArea(this)">
-        <span class="option-icon">❄️</span>
-        <div class="option-label" id="area-label-hvac">AVAC / Clima-tização</div>
+      <div class="option-card" data-area="hvac" role="button" tabindex="0" onclick="selectArea(this)" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+        </span>
+        <div class="option-label" id="area-label-hvac">AVAC / Climatização</div>
       </div>
-      <div class="option-card" data-area="electrical" onclick="selectArea(this)">
-        <span class="option-icon">⚡</span>
+      <div class="option-card" data-area="electrical" role="button" tabindex="0" onclick="selectArea(this)" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
         <div class="option-label" id="area-label-electrical">Eletricidade</div>
       </div>
     </div>
-    <button class="btn-skip" onclick="skip(2)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-skip" onclick="skip(2)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q3: Regiões -->
   <div class="screen" id="screen-q3">
     <div class="q-step">Pergunta 3 de 16</div>
-    <h2 class="q-title" id="q3-title">📍 Onde prestas serviço?</h2>
+    <h2 class="q-title" id="q3-title">Onde prestas serviço?</h2>
     <p class="q-hint" id="q3-hint">Pesquisa e seleciona os distritos / concelhos onde atendes.</p>
     <div class="region-wrap">
       <div class="region-tags" id="region-tags"></div>
       <input class="region-search" id="region-search" type="text" placeholder="Pesquisar distrito / concelho..." oninput="filterRegions()" />
       <div class="region-dropdown" id="region-dropdown"></div>
     </div>
-    <button class="btn-primary" onclick="next(3)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(3)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q3" onclick="next(3)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(3)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q4: Cidade / Distrito principal -->
   <div class="screen" id="screen-q4">
     <div class="q-step">Pergunta 4 de 16</div>
-    <h2 class="q-title" id="q4-title">🏙️ Onde trabalhas mais frequentemente?</h2>
+    <h2 class="q-title" id="q4-title">Onde trabalhas mais frequentemente?</h2>
     <p class="q-hint" id="primary-city-hint">Dos distritos / concelhos selecionados, escolhe o principal.</p>
     <div id="primary-city-list"></div>
-    <button class="btn-primary" id="btn-q4" onclick="next(4)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(4)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q4" onclick="next(4)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(4)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q5: Serviços -->
   <div class="screen" id="screen-q5">
     <div class="q-step">Pergunta 5 de 16</div>
-    <h2 class="q-title" id="q5-title">🛠️ Os teus 4 serviços principais <span class="badge-max">máx. 4</span></h2>
+    <h2 class="q-title" id="q5-title">Os teus 4 serviços principais <span class="q-limit-note">máx. 4</span></h2>
     <p class="q-hint" id="q5-hint">Seleciona até 4 serviços que mais realizas.</p>
     <div class="sel-counter" id="sel-counter">Selecionados: <strong>0</strong> / 4</div>
     <div class="options-list" id="services-list"></div>
-    <button class="btn-primary" onclick="next(5)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(5)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q5" onclick="next(5)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(5)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q6: Dias -->
   <div class="screen" id="screen-q6">
     <div class="q-step">Pergunta 6 de 16</div>
-    <h2 class="q-title" id="q6-title">📅 Que dias trabalhas?</h2>
+    <h2 class="q-title" id="q6-title">Que dias trabalhas?</h2>
     <p class="q-hint" id="q6-hint">Escolhe uma opção rápida ou ajusta os dias abaixo.</p>
     <div class="day-presets">
       <button type="button" class="day-preset-btn selected" data-preset="weekdays" onclick="applyDayPreset('weekdays')">Segunda a Sexta</button>
@@ -785,22 +1445,24 @@
       <button type="button" class="day-preset-btn" data-preset="all" onclick="applyDayPreset('all')">Todos os dias</button>
     </div>
     <div class="days-grid" id="days-grid">
-      <div class="day-btn selected" data-day="Seg" role="button" tabindex="0" aria-label="Segunda-feira" title="Segunda-feira" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
-      <div class="day-btn selected" data-day="Ter" role="button" tabindex="0" aria-label="Terça-feira" title="Terça-feira" onclick="toggleDay(this)"><span class="day-abbr">T</span></div>
-      <div class="day-btn selected" data-day="Qua" role="button" tabindex="0" aria-label="Quarta-feira" title="Quarta-feira" onclick="toggleDay(this)"><span class="day-abbr">Q</span></div>
-      <div class="day-btn selected" data-day="Qui" role="button" tabindex="0" aria-label="Quinta-feira" title="Quinta-feira" onclick="toggleDay(this)"><span class="day-abbr">Q</span></div>
-      <div class="day-btn selected" data-day="Sex" role="button" tabindex="0" aria-label="Sexta-feira" title="Sexta-feira" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
-      <div class="day-btn" data-day="Sáb" role="button" tabindex="0" aria-label="Sábado" title="Sábado" onclick="toggleDay(this)"><span class="day-abbr">S</span></div>
-      <div class="day-btn" data-day="Dom" role="button" tabindex="0" aria-label="Domingo" title="Domingo" onclick="toggleDay(this)"><span class="day-abbr">D</span></div>
+      <div class="day-btn selected" data-day="Seg" role="button" tabindex="0" aria-label="Segunda-feira" title="Segunda-feira" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn selected" data-day="Ter" role="button" tabindex="0" aria-label="Terça-feira" title="Terça-feira" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">T</span></div>
+      <div class="day-btn selected" data-day="Qua" role="button" tabindex="0" aria-label="Quarta-feira" title="Quarta-feira" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">Q</span></div>
+      <div class="day-btn selected" data-day="Qui" role="button" tabindex="0" aria-label="Quinta-feira" title="Quinta-feira" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">Q</span></div>
+      <div class="day-btn selected" data-day="Sex" role="button" tabindex="0" aria-label="Sexta-feira" title="Sexta-feira" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn" data-day="Sáb" role="button" tabindex="0" aria-label="Sábado" title="Sábado" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">S</span></div>
+      <div class="day-btn" data-day="Dom" role="button" tabindex="0" aria-label="Domingo" title="Domingo" onclick="toggleDay(this)" onkeydown="handleCardKey(event, this)"><span class="day-abbr">D</span></div>
     </div>
-    <button class="btn-primary" onclick="next(6)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(6)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q6" onclick="next(6)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(6)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q7: Horário -->
   <div class="screen" id="screen-q7">
     <div class="q-step">Pergunta 7 de 16</div>
-    <h2 class="q-title" id="q7-title">🕐 Horário de atendimento</h2>
+    <h2 class="q-title" id="q7-title">Horário de atendimento</h2>
     <p class="q-hint" id="q7-hint">Qual é o teu horário normal de trabalho?</p>
     <div class="hour-grid">
       <div>
@@ -823,216 +1485,305 @@
         </select>
       </div>
     </div>
-    <button class="btn-primary" onclick="next(7)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(7)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q7" onclick="next(7)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(7)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q8: Emergências -->
   <div class="screen" id="screen-q8">
     <div class="q-step">Pergunta 8 de 16</div>
-    <h2 class="q-title" id="q8-title">🚨 Atendes emergências?</h2>
+    <h2 class="q-title" id="q8-title">Atendes emergências?</h2>
     <p class="q-hint" id="q8-hint">Fora do horário normal ou 24 horas.</p>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 8, 'Sim, 24h/7 dias')">
+      <div class="option-row" data-val="Sim, 24h/7 dias" role="button" tabindex="0" onclick="selectRadio(this, 8, 'Sim, 24h/7 dias')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🔴</span>
-        <div><span class="row-label">Sim, 24h / 7 dias</span><span class="row-sub">Sempre disponível</span></div>
+        <span class="row-icon-box tone-rose" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Sim, 24h / 7 dias</span><span class="row-sub">Sempre disponível</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 8, 'Sim, Seg–Sex')">
+      <div class="option-row" data-val="Sim, Seg–Sex" role="button" tabindex="0" onclick="selectRadio(this, 8, 'Sim, Seg–Sex')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🟡</span>
-        <div><span class="row-label">Sim, Segunda–Sexta</span><span class="row-sub">Dias úteis fora do horário</span></div>
+        <span class="row-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Sim, Segunda–Sexta</span><span class="row-sub">Dias úteis fora do horário</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 8, 'Não')">
+      <div class="option-row" data-val="Não" role="button" tabindex="0" onclick="selectRadio(this, 8, 'Não')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">⚫</span>
-        <div><span class="row-label">Não</span><span class="row-sub">Apenas no horário normal</span></div>
+        <span class="row-icon-box tone-slate" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Não</span><span class="row-sub">Apenas no horário normal</span></div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q8" onclick="next(8)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(8)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q8" onclick="next(8)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(8)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q9: Orçamento gratuito -->
   <div class="screen" id="screen-q9">
     <div class="q-step">Pergunta 9 de 16</div>
-    <h2 class="q-title" id="q9-title">💶 O orçamento inicial é gratuito?</h2>
+    <h2 class="q-title" id="q9-title">O orçamento inicial é gratuito?</h2>
     <p class="q-hint" id="q9-hint">Cobras pela primeira avaliação feita por chamada?</p>
     <div class="options-list">
-      <div class="option-row" data-radio-key="free" onclick="selectRadio(this, 9, this.querySelector('.row-label').textContent)">
+      <div class="option-row" data-radio-key="free" role="button" tabindex="0" onclick="selectRadio(this, 9, this.querySelector('.row-label').textContent)" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">✅</span>
-        <div><span class="row-label" id="q9-opt1-label">Sim, orçamento gratuito</span><span class="row-sub" id="q9-opt1-sub">Sem custo inicial para o cliente</span></div>
+        <span class="row-icon-box tone-emerald" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label" id="q9-opt1-label">Sim, orçamento gratuito</span><span class="row-sub" id="q9-opt1-sub">Sem custo inicial para o cliente</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 9, 'Não, tem custo')">
+      <div class="option-row" data-val="Não, tem custo" role="button" tabindex="0" onclick="selectRadio(this, 9, 'Não, tem custo')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">💰</span>
-        <div><span class="row-label">Não, tem custo</span><span class="row-sub" id="q9-opt2-sub">A avaliação é cobrada</span></div>
+        <span class="row-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Não, tem custo</span><span class="row-sub" id="q9-opt2-sub">A avaliação é cobrada</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 9, 'Depende do caso')">
+      <div class="option-row" data-val="Depende do caso" role="button" tabindex="0" onclick="selectRadio(this, 9, 'Depende do caso')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🤔</span>
-        <div><span class="row-label">Depende do caso</span><span class="row-sub">Avaliado individualmente</span></div>
+        <span class="row-icon-box tone-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Depende do caso</span><span class="row-sub">Avaliado individualmente</span></div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q9" onclick="next(9)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(9)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q9" onclick="next(9)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(9)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q10: Anos experiência -->
   <div class="screen" id="screen-q10">
     <div class="q-step">Pergunta 10 de 16</div>
-    <h2 class="q-title" id="q10-title">📆 Há quanto tempo trabalhas nesta área?</h2>
+    <h2 class="q-title" id="q10-title">Há quanto tempo trabalhas nesta área?</h2>
     <p class="q-hint" id="q10-hint">Anos de experiência profissional.</p>
     <div class="counter-select">
       <div class="counter-display" id="exp-display">5<span>anos de experiência</span></div>
       <div class="counter-btns">
-        <button class="counter-btn" onclick="changeCounter('exp', -1)">−</button>
-        <button class="counter-btn" onclick="changeCounter('exp', +1)">+</button>
+        <button type="button" class="counter-btn" onclick="changeCounter('exp', -1)" aria-label="Diminuir anos de experiência">−</button>
+        <button type="button" class="counter-btn" onclick="changeCounter('exp', +1)" aria-label="Aumentar anos de experiência">+</button>
       </div>
     </div>
-    <button class="btn-primary" onclick="next(10)">Continuar →</button>
-    <button class="btn-skip" onclick="skip(10)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q10" onclick="next(10)">Continuar →</button>
+      <button class="btn-skip" onclick="skip(10)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q11: Total trabalhos -->
   <div class="screen" id="screen-q11">
     <div class="q-step">Pergunta 11 de 16</div>
-    <h2 class="q-title" id="q11-title">🏆 Total de trabalhos concluídos</h2>
+    <h2 class="q-title" id="q11-title">Total de trabalhos concluídos</h2>
     <p class="q-hint" id="q11-hint">Aproximadamente quantos trabalhos já realizaste?</p>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 11, 'Menos de 50')">
+      <div class="option-row" data-val="Menos de 50" role="button" tabindex="0" onclick="selectRadio(this, 11, 'Menos de 50')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🌱</span>
-        <span class="row-label">Menos de 50</span>
+        <span class="row-icon-box tone-emerald" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Menos de 50</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 11, '50 – 100')">
+      <div class="option-row" data-val="50 – 100" role="button" tabindex="0" onclick="selectRadio(this, 11, '50 – 100')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">📈</span>
-        <span class="row-label">50 – 100</span>
+        <span class="row-icon-box tone-cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">50 – 100</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 11, '100 – 500')">
+      <div class="option-row" data-val="100 – 500" role="button" tabindex="0" onclick="selectRadio(this, 11, '100 – 500')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">💪</span>
-        <span class="row-label">100 – 500</span>
+        <span class="row-icon-box tone-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">100 – 500</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 11, '500 – 1.000')">
+      <div class="option-row" data-val="500 – 1.000" role="button" tabindex="0" onclick="selectRadio(this, 11, '500 – 1.000')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🔥</span>
-        <span class="row-label">500 – 1.000</span>
+        <span class="row-icon-box tone-indigo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">500 – 1.000</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 11, 'Mais de 1.000')">
+      <div class="option-row" data-val="Mais de 1.000" role="button" tabindex="0" onclick="selectRadio(this, 11, 'Mais de 1.000')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🏅</span>
-        <span class="row-label">Mais de 1.000</span>
+        <span class="row-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Mais de 1.000</span></div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q11" onclick="next(11)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(11)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q11" onclick="next(11)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(11)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q12: Nome da empresa ou profissional -->
   <div class="screen" id="screen-q12">
     <div class="q-step">Pergunta 12 de 16</div>
-    <h2 class="q-title" id="q12-title">🏢 Nome da empresa ou profissional</h2>
+    <h2 class="q-title" id="q12-title">Nome da empresa ou profissional</h2>
     <p class="q-hint" id="q12-hint">Como queres que o teu negócio apareça no website?</p>
     <input type="text" class="text-input" id="input-name" placeholder="ex: Silva Canalizações ou João Silva" oninput="updateNameBtn()" onkeydown="handleEnterNext(event, 12, 'btn-q12')" />
-    <button class="btn-primary" id="btn-q12" onclick="next(12)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(12)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q12" onclick="next(12)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(12)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q13: Número de telefone / telemóvel -->
   <div class="screen" id="screen-q13">
     <div class="q-step">Pergunta 13 de 16</div>
-    <h2 class="q-title" id="q13-title">📱 Número de telemóvel</h2>
+    <h2 class="q-title" id="q13-title">Número de telemóvel</h2>
     <p class="q-hint" id="q13-hint">Número de telemóvel ou WhatsApp para pedidos de orçamento.</p>
     <input type="tel" class="text-input" id="input-phone" placeholder="+351 912 345 678" oninput="updatePhoneBtn()" onkeydown="handleEnterNext(event, 13, 'btn-q13')" />
-    <button class="btn-primary" id="btn-q13" onclick="next(13)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(13)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q13" onclick="next(13)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(13)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q14: Email de atendimento -->
   <div class="screen" id="screen-q14">
     <div class="q-step">Pergunta 14 de 16</div>
-    <h2 class="q-title" id="q14-title">📧 Email de atendimento</h2>
+    <h2 class="q-title" id="q14-title">Email de atendimento</h2>
     <p class="q-hint" id="q14-hint">Este email aparecerá no teu website para contacto de clientes.</p>
     <input type="email" class="text-input" id="input-email" placeholder="ex: joao@empresa.pt" oninput="updateEmailBtn()" onkeydown="handleEnterNext(event, 14, 'btn-q14')" />
-    <button class="btn-primary" id="btn-q14" onclick="next(14)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(14)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q14" onclick="next(14)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(14)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q15: Trabalhos por mês -->
   <div class="screen" id="screen-q15">
     <div class="q-step">Pergunta 15 de 16</div>
-    <h2 class="q-title" id="q15-title">📊 Quantos trabalhos por mês?</h2>
+    <h2 class="q-title" id="q15-title">Quantos trabalhos por mês?</h2>
     <p class="q-hint" id="q15-hint">Volume médio mensal de serviços prestados.</p>
     <div class="options-grid cols-2">
-      <div class="option-card" onclick="selectCard(this, 15, '5 – 15')">
-        <span class="option-icon">🐢</span>
+      <div class="option-card" data-val="5 – 15" role="button" tabindex="0" onclick="selectCard(this, 15, '5 – 15')" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-emerald" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M6 20v-4"/></svg>
+        </span>
         <div class="option-label">5 – 15</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 15, '20 – 30')">
-        <span class="option-icon">🚀</span>
+      <div class="option-card" data-val="20 – 30" role="button" tabindex="0" onclick="selectCard(this, 15, '20 – 30')" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </span>
         <div class="option-label">20 – 30</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 15, '40 – 50')">
-        <span class="option-icon">⚡</span>
+      <div class="option-card" data-val="40 – 50" role="button" tabindex="0" onclick="selectCard(this, 15, '40 – 50')" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
         <div class="option-label">40 – 50</div>
         <div class="option-sub">por mês</div>
       </div>
-      <div class="option-card" onclick="selectCard(this, 15, 'Mais de 50')">
-        <span class="option-icon">🏭</span>
+      <div class="option-card" data-val="Mais de 50" role="button" tabindex="0" onclick="selectCard(this, 15, 'Mais de 50')" onkeydown="handleCardKey(event, this)">
+        <span class="option-icon-box tone-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+        </span>
         <div class="option-label">+ 50</div>
         <div class="option-sub">por mês</div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q15" onclick="next(15)" disabled>Continuar →</button>
-    <button class="btn-skip" onclick="skip(15)">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q15" onclick="next(15)" disabled>Continuar →</button>
+      <button class="btn-skip" onclick="skip(15)">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- Q16: Avaliações -->
   <div class="screen" id="screen-q16">
     <div class="q-step">Pergunta 16 de 16</div>
-    <h2 class="q-title" id="q16-title">⭐ Tens avaliações de clientes?</h2>
+    <h2 class="q-title" id="q16-title">Tens avaliações de clientes?</h2>
     <p class="q-hint" id="q16-hint">Avaliações aumentam muito a confiança no teu website.</p>
-    <div class="info-box" id="q16-tip">💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.</div>
+    <div class="info-box" id="q16-tip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      <span id="q16-tip-text"><strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.</span>
+    </div>
     <div class="options-list">
-      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, no Google')">
+      <div class="option-row" data-val="Sim, no Google" role="button" tabindex="0" onclick="selectRadio(this, 16, 'Sim, no Google')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">🔵</span>
-        <div><span class="row-label">Sim, no Google</span><span class="row-sub">Google Maps / My Business</span></div>
+        <span class="row-icon-box tone-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Sim, no Google</span><span class="row-sub">Google Maps / Perfil de Empresa</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, nas redes sociais')">
+      <div class="option-row" data-val="Sim, nas redes sociais" role="button" tabindex="0" onclick="selectRadio(this, 16, 'Sim, nas redes sociais')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">📱</span>
-        <div><span class="row-label">Sim, nas redes sociais</span><span class="row-sub">Instagram, Facebook, etc.</span></div>
+        <span class="row-icon-box tone-indigo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Sim, nas redes sociais</span><span class="row-sub">Instagram, Facebook, etc.</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 16, 'Sim, nos dois')">
+      <div class="option-row" data-val="Sim, nos dois" role="button" tabindex="0" onclick="selectRadio(this, 16, 'Sim, nos dois')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">✨</span>
-        <div><span class="row-label">Sim, nos dois</span><span class="row-sub">Google e redes sociais</span></div>
+        <span class="row-icon-box tone-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Sim, nos dois</span><span class="row-sub">Google e redes sociais</span></div>
       </div>
-      <div class="option-row" onclick="selectRadio(this, 16, 'Não ainda')">
+      <div class="option-row" data-val="Não ainda" role="button" tabindex="0" onclick="selectRadio(this, 16, 'Não ainda')" onkeydown="handleCardKey(event, this)">
         <div class="radio-dot"></div>
-        <span class="row-icon">⬜</span>
-        <div><span class="row-label">Não ainda</span><span class="row-sub">Vamos começar do zero</span></div>
+        <span class="row-icon-box tone-slate" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        </span>
+        <div class="row-content"><span class="row-label">Não ainda</span><span class="row-sub">Vamos começar do zero</span></div>
       </div>
     </div>
-    <button class="btn-primary" id="btn-q16" onclick="finishQuiz()" disabled>Ver resumo →</button>
-    <button class="btn-skip" onclick="finishQuiz()">Saltar esta pergunta ↓</button>
+    <div class="screen-actions">
+      <button class="btn-primary" id="btn-q16" onclick="finishQuiz()" disabled>Ver resumo →</button>
+      <button class="btn-skip" onclick="finishQuiz()">Saltar esta pergunta ↓</button>
+    </div>
   </div>
 
   <!-- FINISH -->
   <div class="screen" id="screen-finish">
-    <div class="finish-wrap">
-      <span class="finish-icon">🎉</span>
-      <h2 class="finish-title">Briefing concluído!</h2>
-      <p class="finish-sub" id="finish-sub">Excelente — temos tudo o que precisamos para construir o teu website. Aqui está um resumo das tuas respostas:</p>
-      <div class="finish-summary" id="finish-summary"></div>
-      <button class="btn-primary" id="btn-send" onclick="sendData()">📤 Enviar informações</button>
-      <button class="btn-secondary" style="margin-top:10px" onclick="restartQuiz()">↩ Recomeçar</button>
+    <div class="finish-header">
+      <span class="finish-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </span>
+      <h2 class="finish-title">Briefing concluído</h2>
+      <p class="finish-sub" id="finish-sub">Excelente — temos tudo o que precisamos para construir o teu website. Revê os blocos abaixo antes de enviar:</p>
+    </div>
+    <div class="finish-summary" id="finish-summary"></div>
+    <div class="finish-secondary-actions">
+      <button class="btn-secondary" onclick="restartQuiz()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Recomeçar</span>
+      </button>
+    </div>
+    <div class="finish-sticky-bar">
+      <div class="finish-sticky-inner">
+        <button class="btn-primary" id="btn-send" onclick="sendData()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span id="btn-send-text">Enviar informações</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="screen" id="screen-thanks">
+    <div class="thanks-card">
+      <span class="thanks-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </span>
+      <h2 class="thanks-title" id="thanks-title">Informações Enviadas com Sucesso</h2>
+      <div class="thanks-sub">
+        <p class="thanks-lead" id="thanks-lead">Não precisas de fazer mais nada agora.</p>
+        <p class="thanks-body" id="thanks-body">A entrega do teu website de alta conversão será feita pelo teu WhatsApp em menos de 48 horas. Aguarda a nossa mensagem.</p>
+      </div>
     </div>
   </div>
 
@@ -1042,6 +1793,56 @@
 const TOTAL = 16;
 let current = 0;
 let data = {};
+
+// SVG Icons Library (Lucide-style 24x24)
+const SERVICE_ICONS = {
+  droplets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  faucet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M3 5V3"/><path d="M7 5V3"/><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2"/><path d="M21 21v-2"/><path d="M22 19h-6v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2Z"/></svg>',
+  sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+  snowflake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  thermometer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>'
+};
+
+const SERVICE_TONES = {
+  droplets: 'tone-blue',
+  faucet: 'tone-cyan',
+  wrench: 'tone-indigo',
+  layers: 'tone-teal',
+  thermometer: 'tone-orange',
+  flame: 'tone-rose',
+  plug: 'tone-amber',
+  zap: 'tone-orange',
+  cable: 'tone-indigo',
+  sliders: 'tone-blue',
+  refresh: 'tone-teal',
+  snowflake: 'tone-cyan',
+  shield: 'tone-emerald'
+};
+
+const BLOCK_TONES = {
+  business: 'tone-blue',
+  operations: 'tone-teal',
+  contact: 'tone-indigo'
+};
+
+const UI_ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>',
+  chevron: '<svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+};
 
 // Regions
 const REGIONS_PT = [
@@ -1073,175 +1874,226 @@ const AREA_LABELS = {
 const SERVICES_BY_LOCALE = {
   PT: {
     plumbing: [
-      {icon:'🚿', label:'Desentupimento de Esgotos e Ralos'},
-      {icon:'🔩', label:'Reparação e Substituição de Esgotos'},
-      {icon:'🌡️', label:'Reparação e Substituição de Esquentadores / Termoacumuladores'},
-      {icon:'🚽', label:'Instalação de sanitas, torneiras e acessórios'},
-      {icon:'🏗️', label:'Instalação de redes de água, esgotos e drenagem'}
+      {icon:'droplets', label:'Desentupimento de Esgotos e Ralos'},
+      {icon:'wrench', label:'Reparação e Substituição de Esgotos'},
+      {icon:'thermometer', label:'Reparação e Substituição de Esquentadores / Termoacumuladores'},
+      {icon:'faucet', label:'Instalação de sanitas, torneiras e acessórios'},
+      {icon:'layers', label:'Instalação de redes de água, esgotos e drenagem'}
     ],
     electrical: [
-      {icon:'🔌', label:'Instalação de tomadas, interruptores e luminárias'},
-      {icon:'⚡', label:'Substituição e manutenção de disjuntores'},
-      {icon:'🔋', label:'Passagem de cablagem elétrica'},
-      {icon:'🗜️', label:'Montagem e manutenção de quadros elétricos'},
-      {icon:'🔁', label:'Renovação de instalação elétrica'}
+      {icon:'plug', label:'Instalação de tomadas, interruptores e luminárias'},
+      {icon:'zap', label:'Substituição e manutenção de disjuntores'},
+      {icon:'cable', label:'Passagem de cablagem elétrica'},
+      {icon:'sliders', label:'Montagem e manutenção de quadros elétricos'},
+      {icon:'refresh', label:'Renovação de instalação elétrica'}
     ],
     hvac: [
-      {icon:'❄️', label:'Instalação de ar condicionado'},
-      {icon:'🛠️', label:'Manutenção preventiva'},
-      {icon:'♻️', label:'Reparação e substituição de ar condicionado'},
-      {icon:'🔥', label:'Instalação de esquentadores e aquecimento'},
-      {icon:'🔧', label:'Reparação e substituição de esquentadores e aquecimento'}
+      {icon:'snowflake', label:'Instalação de ar condicionado'},
+      {icon:'shield', label:'Manutenção preventiva'},
+      {icon:'wrench', label:'Reparação e substituição de ar condicionado'},
+      {icon:'flame', label:'Instalação de esquentadores e aquecimento'},
+      {icon:'thermometer', label:'Reparação e substituição de esquentadores e aquecimento'}
     ]
   },
   BR: {
     plumbing: [
-      {icon:'🚿', label:'Desentupimento de Esgotos e Ralos'},
-      {icon:'🔩', label:'Reparo e Substituição de Esgoto'},
-      {icon:'🌡️', label:'Reparo e Substituição de Aquecedores de Água'},
-      {icon:'🚽', label:'Instalação de vasos sanitários, torneiras e acessórios'},
-      {icon:'🏗️', label:'Instalação de sistemas de água, esgoto e drenagem'}
+      {icon:'droplets', label:'Desentupimento de Esgotos e Ralos'},
+      {icon:'wrench', label:'Reparo e Substituição de Esgoto'},
+      {icon:'thermometer', label:'Reparo e Substituição de Aquecedores de Água'},
+      {icon:'faucet', label:'Instalação de vasos sanitários, torneiras e acessórios'},
+      {icon:'layers', label:'Instalação de sistemas de água, esgoto e drenagem'}
     ],
     electrical: [
-      {icon:'🔌', label:'Instalação de tomadas, interruptores e luminárias'},
-      {icon:'⚡', label:'Substituição e manutenção de disjuntores'},
-      {icon:'🔋', label:'Passagem de fiação elétrica'},
-      {icon:'🗜️', label:'Montagem e manutenção de quadros de energia'},
-      {icon:'🔁', label:'Reforma de fiação elétrica'}
+      {icon:'plug', label:'Instalação de tomadas, interruptores e luminárias'},
+      {icon:'zap', label:'Substituição e manutenção de disjuntores'},
+      {icon:'cable', label:'Passagem de fiação elétrica'},
+      {icon:'sliders', label:'Montagem e manutenção de quadros de energia'},
+      {icon:'refresh', label:'Reforma de fiação elétrica'}
     ],
     hvac: [
-      {icon:'❄️', label:'Instalação de ar-condicionado'},
-      {icon:'🛠️', label:'Manutenção preventiva'},
-      {icon:'♻️', label:'Reparo e substituição de ar-condicionado'},
-      {icon:'🔥', label:'Instalação de aquecedores de água'},
-      {icon:'🔧', label:'Reparo e substituição de aquecedores de água'}
+      {icon:'snowflake', label:'Instalação de ar-condicionado'},
+      {icon:'shield', label:'Manutenção preventiva'},
+      {icon:'wrench', label:'Reparo e substituição de ar-condicionado'},
+      {icon:'flame', label:'Instalação de aquecedores de água'},
+      {icon:'thermometer', label:'Reparo e substituição de aquecedores de água'}
     ]
   }
+};
+
+const FIELD_TO_Q = {
+  nacionalidade: 1,
+  area: 2,
+  regioes: 3,
+  cidadePrincipal: 4,
+  servicos: 5,
+  dias: 6,
+  horario: 7,
+  emergencias: 8,
+  orcamento: 9,
+  experiencia: 10,
+  totalTrabalhos: 11,
+  nome: 12,
+  contacto: 13,
+  email: 14,
+  trabalhosMes: 15,
+  avaliacoes: 16
 };
 
 const LOCALE_COPY = {
   PT: {
     q2Title: 'Qual é a tua área de atuação?',
     q2Hint: 'Escolhe a que melhor te descreve.',
-    q3Title: '📍 Onde prestas serviço?',
+    q3Title: 'Onde prestas serviço?',
     q3Hint: 'Pesquisa e seleciona os distritos / concelhos onde atendes.',
     regionSearchPlaceholder: 'Pesquisar distrito / concelho...',
-    q4Title: '🏙️ Onde trabalhas mais frequentemente?',
+    q4Title: 'Onde trabalhas mais frequentemente?',
     q4Hint: 'Dos distritos / concelhos selecionados, escolhe o principal.',
     q4EmptyHint: 'Não escolheste nenhum distrito / concelho no passo anterior.',
     q4EmptyNotice: 'Nenhum distrito / concelho selecionado na pergunta anterior. Podes continuar ou saltar esta etapa.',
-    q5Title: '🛠️ Os teus 4 serviços principais <span class="badge-max">máx. 4</span>',
+    q5Title: 'Os teus 4 serviços principais <span class="q-limit-note">máx. 4</span>',
     q5Hint: 'Seleciona até 4 serviços que mais realizas.',
-    q6Title: '📅 Que dias trabalhas?',
+    q6Title: 'Que dias trabalhas?',
     q6Hint: 'Escolhe uma opção rápida ou ajusta os dias abaixo.',
-    q7Title: '🕐 Horário de atendimento',
+    q7Title: 'Horário de atendimento',
     q7Hint: 'Qual é o teu horário normal de trabalho?',
-    q8Title: '🚨 Atendes emergências?',
+    q8Title: 'Atendes emergências?',
     q8Hint: 'Fora do horário normal ou 24 horas.',
-    q9Title: '💶 O orçamento inicial é gratuito?',
+    q9Title: 'O orçamento inicial é gratuito?',
     q9Hint: 'Cobras pela primeira avaliação feita por chamada?',
     q9Opt1Label: 'Sim, orçamento gratuito',
     q9Opt1Sub: 'Sem custo inicial para o cliente',
     q9Opt2Sub: 'A avaliação é cobrada',
-    q10Title: '📆 Há quanto tempo trabalhas nesta área?',
+    q10Title: 'Há quanto tempo trabalhas nesta área?',
     q10Hint: 'Anos de experiência profissional.',
-    q11Title: '🏆 Total de trabalhos concluídos',
+    q11Title: 'Total de trabalhos concluídos',
     q11Hint: 'Aproximadamente quantos trabalhos já realizaste?',
-    q12Title: '🏢 Nome da empresa ou profissional',
+    q12Title: 'Nome da empresa ou profissional',
     q12Hint: 'Como queres que o teu negócio apareça no website?',
     namePlaceholder: 'ex: Silva Canalizações ou João Silva',
-    q13Title: '📱 Número de telemóvel',
+    q13Title: 'Número de telemóvel',
     q13Hint: 'Número de telemóvel ou WhatsApp para pedidos de orçamento.',
     phonePlaceholder: '+351 912 345 678',
-    q14Title: '📧 Email de atendimento',
+    q14Title: 'Email de atendimento',
     q14Hint: 'Este email aparecerá no teu website para contacto de clientes.',
     emailPlaceholder: 'ex: joao@empresa.pt',
-    q15Title: '📊 Quantos trabalhos por mês?',
+    q15Title: 'Quantos trabalhos por mês?',
     q15Hint: 'Volume médio mensal de serviços prestados.',
-    q16Title: '⭐ Tens avaliações de clientes?',
+    q16Title: 'Tens avaliações de clientes?',
     q16Hint: 'Avaliações aumentam muito a confiança no teu website.',
-    q16Tip: '💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.',
-    finishSub: 'Excelente — temos tudo o que precisamos para construir o teu website. Aqui está um resumo das tuas respostas:',
+    q16TipText: '<strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais converte visitantes em clientes.',
+    finishSub: 'Excelente — temos tudo o que precisamos para construir o teu website. Revê os blocos abaixo antes de enviar:',
     skipLabel: 'Saltar esta pergunta ↓',
+    continueLabel: 'Continuar →',
+    saveReturnLabel: 'Guardar e voltar ao resumo →',
+    backLabel: 'Voltar',
+    backToSummaryLabel: 'Voltar ao resumo',
+    editLabel: 'Editar',
+    emptyBlockLabel: 'Nenhuma informação preenchida neste bloco.',
+    sendLabel: 'Enviar informações',
+    sentLabel: 'Enviado com sucesso!',
+    thanksTitle: 'Informações Enviadas com Sucesso',
+    thanksLead: 'Não precisas de fazer mais nada agora.',
+    thanksBody: 'A entrega do teu website de alta conversão será feita pelo teu WhatsApp em menos de 48 horas. Aguarda a nossa mensagem.',
+    summaryBlocks: [
+      { id: 'business', title: 'Negócio & Área', icon: 'briefcase', defaultQ: 1, keys: ['nacionalidade', 'area', 'regioes', 'cidadePrincipal', 'servicos'] },
+      { id: 'operations', title: 'Atendimento & Experiência', icon: 'calendar', defaultQ: 6, keys: ['dias', 'horario', 'emergencias', 'orcamento', 'experiencia', 'totalTrabalhos', 'trabalhosMes', 'avaliacoes'] },
+      { id: 'contact', title: 'Contactos', icon: 'user', defaultQ: 12, keys: ['nome', 'contacto', 'email'] }
+    ],
     summaryLabels: {
-      nome: '🏢 Nome / Empresa',
-      nacionalidade: '🌍 Nacionalidade',
-      area: '🔧 Área',
-      regioes: '📍 Distritos / Concelhos',
-      cidadePrincipal: '🏙️ Distrito / Concelho principal',
-      servicos: '🛠️ Serviços',
-      dias: '📅 Dias',
-      horario: '🕐 Horário',
-      emergencias: '🚨 Emergências',
-      orcamento: '💶 Orçamento',
-      experiencia: '📆 Experiência',
-      totalTrabalhos: '🏆 Total trabalhos',
-      contacto: '📱 Telemóvel',
-      email: '📧 Email',
-      trabalhosMes: '📊 Por mês',
-      avaliacoes: '⭐ Avaliações'
+      nome: 'Nome / Empresa',
+      nacionalidade: 'Nacionalidade',
+      area: 'Área de atuação',
+      regioes: 'Distritos / Concelhos',
+      cidadePrincipal: 'Distrito / Concelho principal',
+      servicos: 'Serviços principais',
+      dias: 'Dias de trabalho',
+      horario: 'Horário',
+      emergencias: 'Emergências',
+      orcamento: 'Orçamento',
+      experiencia: 'Experiência',
+      totalTrabalhos: 'Total de trabalhos',
+      contacto: 'Telemóvel',
+      email: 'Email',
+      trabalhosMes: 'Trabalhos por mês',
+      avaliacoes: 'Avaliações'
     }
   },
   BR: {
     q2Title: 'Qual é a sua área de atuação?',
     q2Hint: 'Escolha a que melhor descreve o seu trabalho.',
-    q3Title: '📍 Onde você atende?',
+    q3Title: 'Onde você atende?',
     q3Hint: 'Pesquise e selecione os estados onde você presta serviço.',
     regionSearchPlaceholder: 'Pesquisar estado...',
-    q4Title: '🏙️ Onde você trabalha mais frequentemente?',
+    q4Title: 'Onde você trabalha mais frequentemente?',
     q4Hint: 'Dos estados selecionados, escolha o principal.',
     q4EmptyHint: 'Você não escolheu nenhum estado no passo anterior.',
     q4EmptyNotice: 'Nenhum estado selecionado na pergunta anterior. Você pode continuar ou pular esta etapa.',
-    q5Title: '🛠️ Seus 4 serviços principais <span class="badge-max">máx. 4</span>',
+    q5Title: 'Seus 4 serviços principais <span class="q-limit-note">máx. 4</span>',
     q5Hint: 'Selecione até 4 serviços que você mais realiza.',
-    q6Title: '📅 Que dias você trabalha?',
+    q6Title: 'Que dias você trabalha?',
     q6Hint: 'Escolha uma opção rápida ou ajuste os dias abaixo.',
-    q7Title: '🕐 Horário de atendimento',
+    q7Title: 'Horário de atendimento',
     q7Hint: 'Qual é o seu horário normal de trabalho?',
-    q8Title: '🚨 Atende emergências?',
+    q8Title: 'Atende emergências?',
     q8Hint: 'Fora do horário normal ou 24 horas.',
-    q9Title: '💰 O orçamento inicial é gratuito?',
+    q9Title: 'O orçamento inicial é gratuito?',
     q9Hint: 'Você cobra pela primeira avaliação feita por ligação?',
     q9Opt1Label: 'Sim, gratuito',
     q9Opt1Sub: 'Sem custo inicial para o cliente',
     q9Opt2Sub: 'A avaliação é cobrada',
-    q10Title: '📆 Há quanto tempo você trabalha nesta área?',
+    q10Title: 'Há quanto tempo você trabalha nesta área?',
     q10Hint: 'Anos de experiência profissional.',
-    q11Title: '🏆 Total de trabalhos concluídos',
+    q11Title: 'Total de trabalhos concluídos',
     q11Hint: 'Aproximadamente quantos trabalhos você já realizou?',
-    q12Title: '🏢 Nome da empresa ou profissional',
+    q12Title: 'Nome da empresa ou profissional',
     q12Hint: 'Como você quer que o seu negócio apareça no site?',
     namePlaceholder: 'ex: Silva Hidráulica ou João Silva',
-    q13Title: '📱 Celular / WhatsApp',
+    q13Title: 'Celular / WhatsApp',
     q13Hint: 'Número de celular ou WhatsApp para pedidos de orçamento.',
     phonePlaceholder: '+55 (11) 99999-9999',
-    q14Title: '📧 E-mail de atendimento',
+    q14Title: 'E-mail de atendimento',
     q14Hint: 'Este e-mail aparecerá no seu site para contato de clientes.',
     emailPlaceholder: 'ex: joao@empresa.com.br',
-    q15Title: '📊 Quantos trabalhos por mês?',
+    q15Title: 'Quantos trabalhos por mês?',
     q15Hint: 'Volume médio mensal de serviços prestados.',
-    q16Title: '⭐ Você tem avaliações de clientes?',
+    q16Title: 'Você tem avaliações de clientes?',
     q16Hint: 'Avaliações aumentam muito a confiança no seu site.',
-    q16Tip: '💡 <strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais convertem visitantes em clientes.',
-    finishSub: 'Excelente — temos tudo o que precisamos para construir o seu site. Aqui está um resumo das suas respostas:',
+    q16TipText: '<strong>Dica:</strong> avaliações no Google e redes sociais são um dos elementos que mais convertem visitantes em clientes.',
+    finishSub: 'Excelente — temos tudo o que precisamos para construir o seu site. Revise os blocos abaixo antes de enviar:',
     skipLabel: 'Pular esta pergunta ↓',
+    continueLabel: 'Continuar →',
+    saveReturnLabel: 'Salvar e voltar ao resumo →',
+    backLabel: 'Voltar',
+    backToSummaryLabel: 'Voltar ao resumo',
+    editLabel: 'Editar',
+    emptyBlockLabel: 'Nenhuma informação preenchida neste bloco.',
+    sendLabel: 'Enviar informações',
+    sentLabel: 'Enviado com sucesso!',
+    thanksTitle: 'Informações Enviadas com Sucesso',
+    thanksLead: 'Não precisa fazer mais nada agora.',
+    thanksBody: 'A entrega do seu site de alta conversão será feita pelo seu WhatsApp em menos de 48 horas. Aguarde a nossa mensagem.',
+    summaryBlocks: [
+      { id: 'business', title: 'Negócio & Área', icon: 'briefcase', defaultQ: 1, keys: ['nacionalidade', 'area', 'regioes', 'cidadePrincipal', 'servicos'] },
+      { id: 'operations', title: 'Atendimento & Experiência', icon: 'calendar', defaultQ: 6, keys: ['dias', 'horario', 'emergencias', 'orcamento', 'experiencia', 'totalTrabalhos', 'trabalhosMes', 'avaliacoes'] },
+      { id: 'contact', title: 'Contatos', icon: 'user', defaultQ: 12, keys: ['nome', 'contacto', 'email'] }
+    ],
     summaryLabels: {
-      nome: '🏢 Nome / Empresa',
-      nacionalidade: '🌍 Nacionalidade',
-      area: '🔧 Área',
-      regioes: '📍 Estados',
-      cidadePrincipal: '🏙️ Estado principal',
-      servicos: '🛠️ Serviços',
-      dias: '📅 Dias',
-      horario: '🕐 Horário',
-      emergencias: '🚨 Emergências',
-      orcamento: '💰 Orçamento',
-      experiencia: '📆 Experiência',
-      totalTrabalhos: '🏆 Total trabalhos',
-      contacto: '📱 Celular / WhatsApp',
-      email: '📧 E-mail',
-      trabalhosMes: '📊 Por mês',
-      avaliacoes: '⭐ Avaliações'
+      nome: 'Nome / Empresa',
+      nacionalidade: 'Nacionalidade',
+      area: 'Área de atuação',
+      regioes: 'Estados',
+      cidadePrincipal: 'Estado principal',
+      servicos: 'Serviços principais',
+      dias: 'Dias de trabalho',
+      horario: 'Horário',
+      emergencias: 'Emergências',
+      orcamento: 'Orçamento',
+      experiencia: 'Experiência',
+      totalTrabalhos: 'Total de trabalhos',
+      contacto: 'Celular / WhatsApp',
+      email: 'E-mail',
+      trabalhosMes: 'Trabalhos por mês',
+      avaliacoes: 'Avaliações'
     }
   }
 };
@@ -1254,6 +2106,8 @@ let navHistory = [];
 let autoTimer = null;
 let servicesAreaKey = null;
 let daysInitialized = false;
+let editingFromFinish = false;
+let openSummaryBlockId = 'business';
 
 function escapeHtml(str) {
   return String(str)
@@ -1264,24 +2118,50 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function handleCardKey(e, el) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    el.click();
+  }
+}
+
 function updateProgress(step) {
   const pct = Math.round((step / TOTAL) * 100);
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressCount').textContent = step + ' / ' + TOTAL;
 }
 
-function updateBackButton() {
+function updateBackButton(hideBack = false) {
   const backBtn = document.getElementById('btn-back');
+  const backText = document.getElementById('btn-back-text');
   const label = document.getElementById('progressLabel');
-  const canGoBack = navHistory.length > 0;
+  const c = LOCALE_COPY[getLocale()];
+  const canGoBack = !hideBack && (editingFromFinish || navHistory.length > 0);
   backBtn.classList.toggle('hidden', !canGoBack);
   label.classList.toggle('hidden', canGoBack);
+  backText.textContent = editingFromFinish ? c.backToSummaryLabel : c.backLabel;
 }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+function updatePrimaryButtonLabels() {
+  const c = LOCALE_COPY[getLocale()];
+  const text = editingFromFinish ? c.saveReturnLabel : c.continueLabel;
+  for (let i = 3; i <= 15; i++) {
+    const btn = document.getElementById('btn-q' + i);
+    if (btn) btn.textContent = text;
+  }
+}
+
+function showScreen(id, direction = 'none') {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active', 'dir-forward', 'dir-back');
+  });
   const el = document.getElementById(id);
-  if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  if (el) {
+    el.classList.add('active');
+    if (direction === 'forward') el.classList.add('dir-forward');
+    if (direction === 'back') el.classList.add('dir-back');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function getLocale() {
@@ -1345,29 +2225,64 @@ function applyLocaleCopy() {
 
   document.getElementById('q16-title').textContent = c.q16Title;
   document.getElementById('q16-hint').textContent = c.q16Hint;
-  document.getElementById('q16-tip').innerHTML = c.q16Tip;
+  document.getElementById('q16-tip-text').innerHTML = c.q16TipText;
 
   document.getElementById('finish-sub').textContent = c.finishSub;
+  document.getElementById('thanks-title').textContent = c.thanksTitle;
+  document.getElementById('thanks-lead').textContent = c.thanksLead;
+  document.getElementById('thanks-body').textContent = c.thanksBody;
+  const sendBtn = document.getElementById('btn-send');
+  if (sendBtn && !sendBtn.disabled) {
+    document.getElementById('btn-send-text').textContent = c.sendLabel;
+  }
 
   document.querySelectorAll('.btn-skip').forEach((btn, idx) => {
-    if (idx === 0) return; // Q1 keep default before nationality is selected
+    if (idx === 0) return;
     btn.textContent = c.skipLabel;
   });
+
+  updateBackButton();
+  updatePrimaryButtonLabels();
 }
 
 function startQuiz() {
   clearTimeout(autoTimer);
   navHistory = [];
+  editingFromFinish = false;
+  openSummaryBlockId = 'business';
   current = 1;
   applyLocaleCopy();
   updateProgress(0);
   updateBackButton();
-  showScreen('screen-q1');
+  showScreen('screen-q1', 'forward');
 }
 
 function next(q) {
   clearTimeout(autoTimer);
   collectData(q);
+
+  if (editingFromFinish) {
+    if (q === 3) {
+      if (selectedRegions.length === 1) {
+        data.cidadePrincipal = selectedRegions[0];
+      } else if (selectedRegions.length > 1 && !selectedRegions.includes(data.cidadePrincipal)) {
+        current = 4;
+        updateProgress(3);
+        updateBackButton();
+        updatePrimaryButtonLabels();
+        showScreen('screen-q4', 'forward');
+        prepareScreen(4);
+        return;
+      } else if (selectedRegions.length === 0) {
+        delete data.cidadePrincipal;
+      }
+    }
+    editingFromFinish = false;
+    updatePrimaryButtonLabels();
+    showFinish('forward');
+    return;
+  }
+
   navHistory.push(q);
 
   // Smart optimization: if exactly 1 region was chosen in Q3, auto-fill primary city and skip Q4
@@ -1376,16 +2291,16 @@ function next(q) {
     current = 5;
     updateProgress(4);
     updateBackButton();
-    showScreen('screen-q5');
+    showScreen('screen-q5', 'forward');
     prepareScreen(5);
     return;
   }
 
   current = q + 1;
-  if (current > TOTAL) { showFinish(); return; }
+  if (current > TOTAL) { showFinish('forward'); return; }
   updateProgress(current - 1);
   updateBackButton();
-  showScreen('screen-q' + current);
+  showScreen('screen-q' + current, 'forward');
   prepareScreen(current);
 }
 
@@ -1405,37 +2320,83 @@ function skip(q) {
     delete data.cidadePrincipal;
     renderRegionTags();
   }
+  if (q === 4) delete data.cidadePrincipal;
+  if (q === 5) {
+    selectedServices = [];
+    delete data.servicos;
+    document.querySelectorAll('#services-list .option-row').forEach(r => r.classList.remove('selected', 'disabled'));
+    updateSelCounter();
+  }
   if (q === 6) delete data.dias;
+  if (q === 7) delete data.horario;
+  if (q === 8) delete data.emergencias;
+  if (q === 9) delete data.orcamento;
+  if (q === 10) delete data.experiencia;
+  if (q === 11) delete data.totalTrabalhos;
   if (q === 12) delete data.nome;
   if (q === 13) delete data.contacto;
   if (q === 14) delete data.email;
+  if (q === 15) delete data.trabalhosMes;
+
+  if (editingFromFinish) {
+    editingFromFinish = false;
+    updatePrimaryButtonLabels();
+    showFinish('forward');
+    return;
+  }
 
   navHistory.push(q);
   current = q + 1;
-  if (current > TOTAL) { showFinish(); return; }
+  if (current > TOTAL) { showFinish('forward'); return; }
   updateProgress(current - 1);
   updateBackButton();
-  showScreen('screen-q' + current);
+  showScreen('screen-q' + current, 'forward');
   prepareScreen(current);
+}
+
+function resetSendButton() {
+  const sendBtn = document.getElementById('btn-send');
+  if (sendBtn && sendBtn.disabled) {
+    const c = LOCALE_COPY[getLocale()];
+    sendBtn.classList.remove('sent');
+    sendBtn.innerHTML = UI_ICONS.send + '<span id="btn-send-text">' + escapeHtml(c.sendLabel) + '</span>';
+    sendBtn.disabled = false;
+  }
 }
 
 function goBack() {
   clearTimeout(autoTimer);
-  if (!navHistory.length) return;
+  resetSendButton();
 
-  const sendBtn = document.getElementById('btn-send');
-  if (sendBtn && sendBtn.disabled) {
-    sendBtn.textContent = '📤 Enviar informações';
-    sendBtn.style.background = '';
-    sendBtn.disabled = false;
+  if (editingFromFinish) {
+    editingFromFinish = false;
+    updatePrimaryButtonLabels();
+    showFinish('back');
+    return;
   }
 
+  if (!navHistory.length) return;
   const prev = navHistory.pop();
   current = prev;
   updateProgress(current - 1);
   updateBackButton();
-  showScreen('screen-q' + current);
+  showScreen('screen-q' + current, 'back');
   prepareScreen(current);
+}
+
+function editFromSummary(q) {
+  clearTimeout(autoTimer);
+  resetSendButton();
+  editingFromFinish = true;
+  const blocks = LOCALE_COPY[getLocale()].summaryBlocks;
+  const owner = blocks.find(b => b.keys.some(k => FIELD_TO_Q[k] === q));
+  if (owner) openSummaryBlockId = owner.id;
+  current = q;
+  updateProgress(q - 1);
+  updateBackButton();
+  updatePrimaryButtonLabels();
+  showScreen('screen-q' + q, 'back');
+  prepareScreen(q);
 }
 
 function collectData(q) {
@@ -1456,6 +2417,7 @@ function collectData(q) {
     const s = document.getElementById('hour-start').value;
     const e = document.getElementById('hour-end').value;
     if (s && e) data.horario = s + ' – ' + e;
+    else delete data.horario;
   }
   if (q === 10) {
     data.experiencia = counterExp + ' anos';
@@ -1508,7 +2470,7 @@ function selectNationality(el) {
     data.area = AREA_LABELS[nextLoc][selectedAreaKey];
   }
   applyLocaleCopy();
-  autoTimer = setTimeout(() => next(1), 400);
+  autoTimer = setTimeout(() => next(1), 280);
 }
 
 // Q2 — Area
@@ -1516,9 +2478,15 @@ function selectArea(el) {
   clearTimeout(autoTimer);
   document.querySelectorAll('#screen-q2 .option-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-  selectedAreaKey = el.dataset.area;
+  const nextAreaKey = el.dataset.area;
+  if (selectedAreaKey && selectedAreaKey !== nextAreaKey) {
+    selectedServices = [];
+    delete data.servicos;
+    servicesAreaKey = null;
+  }
+  selectedAreaKey = nextAreaKey;
   data.area = AREA_LABELS[getLocale()][selectedAreaKey];
-  autoTimer = setTimeout(() => next(2), 400);
+  autoTimer = setTimeout(() => next(2), 280);
 }
 
 // Q3 — Regions
@@ -1544,7 +2512,7 @@ function filterRegions() {
 
     const checkSpan = document.createElement('span');
     checkSpan.className = 'opt-check';
-    checkSpan.textContent = checked ? '✓' : '○';
+    checkSpan.textContent = checked ? '✓' : '';
 
     const labelSpan = document.createElement('span');
     labelSpan.textContent = r;
@@ -1572,7 +2540,12 @@ function renderRegionTags() {
     const tag = document.createElement('div');
     tag.className = 'region-tag';
     tag.onclick = () => toggleRegion(r);
-    tag.textContent = '📍 ' + r + ' ';
+    tag.innerHTML = UI_ICONS.pin;
+
+    const textNode = document.createElement('span');
+    textNode.textContent = r;
+    tag.appendChild(textNode);
+
     const rm = document.createElement('span');
     rm.className = 'remove';
     rm.textContent = '×';
@@ -1611,17 +2584,21 @@ function buildPrimaryCity() {
   selectedRegions.forEach(r => {
     const card = document.createElement('div');
     card.className = 'option-card city-card' + (data.cidadePrincipal === r ? ' selected' : '');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
     card.onclick = () => selectPrimaryCity(card, r);
+    card.onkeydown = (e) => handleCardKey(e, card);
 
-    const icon = document.createElement('span');
-    icon.className = 'option-icon';
-    icon.textContent = '📍';
+    const iconBox = document.createElement('span');
+    iconBox.className = 'option-icon-box tone-blue';
+    iconBox.setAttribute('aria-hidden', 'true');
+    iconBox.innerHTML = UI_ICONS.pin;
 
     const label = document.createElement('div');
     label.className = 'option-label';
     label.textContent = r;
 
-    card.appendChild(icon);
+    card.appendChild(iconBox);
     card.appendChild(label);
     grid.appendChild(card);
   });
@@ -1658,22 +2635,29 @@ function buildServicesList() {
   services.forEach(s => {
     const row = document.createElement('div');
     row.className = 'option-row';
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
     row.onclick = () => toggleService(row, s.label);
+    row.onkeydown = (e) => handleCardKey(e, row);
 
     const cb = document.createElement('div');
     cb.className = 'check-box';
 
     const icon = document.createElement('span');
-    icon.className = 'row-icon';
-    icon.textContent = s.icon;
+    icon.className = 'row-icon-box ' + (SERVICE_TONES[s.icon] || 'tone-blue');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = SERVICE_ICONS[s.icon] || SERVICE_ICONS.wrench;
 
+    const content = document.createElement('div');
+    content.className = 'row-content';
     const label = document.createElement('span');
     label.className = 'row-label';
     label.textContent = s.label;
+    content.appendChild(label);
 
     row.appendChild(cb);
     row.appendChild(icon);
-    row.appendChild(label);
+    row.appendChild(content);
     list.appendChild(row);
   });
 }
@@ -1744,11 +2728,7 @@ function toggleDay(el) {
 // Q8, Q9, Q11, Q16 — Radio
 function selectRadio(el, q, val) {
   const screen = document.getElementById('screen-q' + q);
-  screen.querySelectorAll('.option-row').forEach(r => {
-    r.classList.remove('selected');
-    const dot = r.querySelector('.radio-dot');
-    if (dot) { dot.style.background = ''; dot.style.borderColor = ''; }
-  });
+  screen.querySelectorAll('.option-row').forEach(r => r.classList.remove('selected'));
   el.classList.add('selected');
   const qKeys = {8:'emergencias', 9:'orcamento', 11:'totalTrabalhos', 16:'avaliacoes'};
   data[qKeys[q]] = val;
@@ -1760,7 +2740,8 @@ function selectRadio(el, q, val) {
 function changeCounter(type, delta) {
   if (type === 'exp') {
     counterExp = Math.max(0, Math.min(50, counterExp + delta));
-    document.getElementById('exp-display').innerHTML = counterExp + '<span>anos de experiência</span>';
+    const unit = counterExp === 1 ? 'ano de experiência' : 'anos de experiência';
+    document.getElementById('exp-display').innerHTML = counterExp + '<span>' + unit + '</span>';
   }
 }
 
@@ -1823,11 +2804,12 @@ function selectCard(el, q, val) {
   if (btn) btn.disabled = false;
 }
 
-// FINISH
-function showFinish() {
+// FINISH & EDITABLE GROUPED SUMMARY
+function showFinish(direction = 'forward') {
+  editingFromFinish = false;
   updateProgress(TOTAL);
   updateBackButton();
-  showScreen('screen-finish');
+  showScreen('screen-finish', direction);
   renderSummary();
 }
 
@@ -1837,30 +2819,128 @@ function finishQuiz() {
     navHistory.push(16);
   }
   collectData(16);
-  showFinish();
+  showFinish('forward');
+}
+
+function toggleSummaryBlock(blockId) {
+  openSummaryBlockId = openSummaryBlockId === blockId ? null : blockId;
+  document.querySelectorAll('#finish-summary .summary-block').forEach(blockEl => {
+    const isOpen = blockEl.dataset.blockId === openSummaryBlockId;
+    blockEl.classList.toggle('open', isOpen);
+    const toggleBtn = blockEl.querySelector('.summary-block-toggle');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
 }
 
 function renderSummary() {
-  const labels = LOCALE_COPY[getLocale()].summaryLabels;
-  const order = Object.keys(labels);
-  const entries = order
-    .filter(k => data[k] !== undefined && data[k] !== '')
-    .map(k => [k, data[k]]);
-
+  const c = LOCALE_COPY[getLocale()];
+  const labels = c.summaryLabels;
   const wrap = document.getElementById('finish-summary');
-  wrap.innerHTML = entries.map(([k, v]) =>
-    `<div class="summary-item"><span class="summary-key">${labels[k] || k}</span><span class="summary-val">${escapeHtml(v)}</span></div>`
-  ).join('') || '<p style="color:var(--text2);font-size:14px">Nenhuma resposta registada.</p>';
+  wrap.innerHTML = '';
+
+  c.summaryBlocks.forEach(block => {
+    const isOpen = openSummaryBlockId === block.id;
+    const filledEntries = block.keys
+      .filter(k => data[k] !== undefined && data[k] !== '')
+      .map(k => ({ key: k, value: data[k], q: FIELD_TO_Q[k] }));
+
+    const blockEl = document.createElement('section');
+    blockEl.className = 'summary-block' + (isOpen ? ' open' : '');
+    blockEl.dataset.blockId = block.id;
+
+    const head = document.createElement('div');
+    head.className = 'summary-block-head';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'summary-block-toggle';
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggleBtn.onclick = () => toggleSummaryBlock(block.id);
+
+    const countText = filledEntries.length === 1 ? '1 resposta' : `${filledEntries.length} respostas`;
+    const blockTone = BLOCK_TONES[block.id] || 'tone-blue';
+    const title = document.createElement('span');
+    title.className = 'summary-block-title';
+    title.innerHTML = '<span class="summary-block-icon ' + blockTone + '" aria-hidden="true">' + (UI_ICONS[block.icon] || '') + '</span>'
+      + '<span>' + escapeHtml(block.title) + '</span>'
+      + '<span class="summary-block-count">· ' + countText + '</span>';
+
+    toggleBtn.appendChild(title);
+    toggleBtn.insertAdjacentHTML('beforeend', UI_ICONS.chevron);
+
+    const editBlockBtn = document.createElement('button');
+    editBlockBtn.type = 'button';
+    editBlockBtn.className = 'btn-edit-block';
+    editBlockBtn.innerHTML = UI_ICONS.edit + '<span>' + escapeHtml(c.editLabel) + '</span>';
+
+    const firstTargetQ = filledEntries.length ? filledEntries[0].q : block.defaultQ;
+    editBlockBtn.onclick = (e) => {
+      e.stopPropagation();
+      editFromSummary(firstTargetQ);
+    };
+
+    head.appendChild(toggleBtn);
+    head.appendChild(editBlockBtn);
+
+    const body = document.createElement('div');
+    body.className = 'summary-block-body';
+
+    if (!filledEntries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'summary-empty';
+      empty.textContent = c.emptyBlockLabel;
+      body.appendChild(empty);
+    } else {
+      filledEntries.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'summary-item';
+
+        const main = document.createElement('div');
+        main.className = 'summary-item-main';
+
+        const keyEl = document.createElement('span');
+        keyEl.className = 'summary-key';
+        keyEl.textContent = labels[entry.key] || entry.key;
+
+        const valEl = document.createElement('span');
+        valEl.className = 'summary-val';
+        valEl.textContent = entry.value;
+
+        main.appendChild(keyEl);
+        main.appendChild(valEl);
+
+        const rowEditBtn = document.createElement('button');
+        rowEditBtn.type = 'button';
+        rowEditBtn.className = 'btn-edit-row';
+        rowEditBtn.setAttribute('aria-label', c.editLabel + ' ' + (labels[entry.key] || entry.key));
+        rowEditBtn.innerHTML = UI_ICONS.edit + '<span>' + escapeHtml(c.editLabel) + '</span>';
+        rowEditBtn.onclick = () => editFromSummary(entry.q);
+
+        item.appendChild(main);
+        item.appendChild(rowEditBtn);
+        body.appendChild(item);
+      });
+    }
+
+    blockEl.appendChild(head);
+    blockEl.appendChild(body);
+    wrap.appendChild(blockEl);
+  });
 }
 
 function sendData() {
+  const c = LOCALE_COPY[getLocale()];
   const payload = { ...data, timestamp: new Date().toISOString() };
   const json = JSON.stringify(payload, null, 2);
   console.log('BRIEFING DATA:', json);
-  const btn = document.getElementById('btn-send');
-  btn.textContent = '✅ Enviado com sucesso!';
-  btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-  btn.disabled = true;
+
+  document.getElementById('thanks-title').textContent = c.thanksTitle;
+  document.getElementById('thanks-lead').textContent = c.thanksLead;
+  document.getElementById('thanks-body').textContent = c.thanksBody;
+
+  updateProgress(TOTAL);
+  updateBackButton(true);
+  showScreen('screen-thanks', 'forward');
 }
 
 function restartQuiz() {
@@ -1872,6 +2952,8 @@ function restartQuiz() {
   navHistory = [];
   servicesAreaKey = null;
   daysInitialized = false;
+  editingFromFinish = false;
+  openSummaryBlockId = 'business';
   counterExp = 5;
   current = 0;
   applyLocaleCopy();
@@ -1895,14 +2977,15 @@ function restartQuiz() {
 
   const sendBtn = document.getElementById('btn-send');
   if (sendBtn) {
-    sendBtn.textContent = '📤 Enviar informações';
-    sendBtn.style.background = '';
+    const c = LOCALE_COPY[getLocale()];
+    sendBtn.classList.remove('sent');
+    sendBtn.innerHTML = UI_ICONS.send + '<span id="btn-send-text">' + escapeHtml(c.sendLabel) + '</span>';
     sendBtn.disabled = false;
   }
 
   updateProgress(0);
   updateBackButton();
-  showScreen('screen-intro');
+  showScreen('screen-intro', 'back');
 }
 </script>
 </body>
